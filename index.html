@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RonzFile — Cloud Vault</title>
+  <title>RonzFile</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -14,27 +14,17 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
-            display: ['"Chakra Petch"', '"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"Segoe UI"', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
           },
         },
       },
     };
   </script>
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script defer src="https://unpkg.com/lucide@latest"></script>
   <style>
     :root {
-      --rm-crimson: #ff1e42;
-      --rm-crimson-dim: rgba(255, 30, 66, 0.16);
-      --rm-cyan: #00e5ff;
-      --rm-cyan-dim: rgba(0, 229, 255, 0.14);
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-
-    .font-display-rm {
-      font-family: "Chakra Petch", "Plus Jakarta Sans", sans-serif;
-      letter-spacing: 0.04em;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
     }
 
     .font-mono-tabular {
@@ -46,32 +36,45 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* REDMAGIC OS Angular Cut Corners */
-    .rm-chamfer-sm {
-      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+    .glass-backdrop {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.22), transparent 42%),
+        radial-gradient(circle at 88% 15%, rgba(168, 85, 247, 0.16), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.14), transparent 48%),
+        #f5f7fb;
     }
 
-    .rm-chamfer-md {
-      clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+    .dark .glass-backdrop {
+      background:
+        radial-gradient(circle at 14% 12%, rgba(56, 189, 248, 0.16), transparent 44%),
+        radial-gradient(circle at 86% 20%, rgba(139, 92, 246, 0.16), transparent 45%),
+        radial-gradient(circle at 52% 90%, rgba(14, 165, 233, 0.1), transparent 50%),
+        #06080d;
     }
 
-    .rm-chamfer-lg {
-      clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0 calc(100% - 18px), 0 18px);
+    .liquid-glass {
+      background: rgba(255, 255, 255, 0.78);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      backdrop-filter: blur(28px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow:
+        0 10px 34px -12px rgba(15, 23, 42, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
     }
 
-    .rm-grid-bg {
-      background-image:
-        linear-gradient(to right, rgba(255, 30, 66, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(0, 229, 255, 0.04) 1px, transparent 1px);
-      background-size: 28px 28px;
+    .dark .liquid-glass {
+      background: rgba(18, 22, 34, 0.64);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow:
+        0 14px 38px -14px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
 
-    .rm-glow-crimson {
-      box-shadow: 0 0 24px rgba(255, 30, 66, 0.22);
-    }
-
-    .rm-glow-cyan {
-      box-shadow: 0 0 20px rgba(0, 229, 255, 0.16);
+    .liquid-pill {
+      -webkit-backdrop-filter: blur(20px) saturate(175%);
+      backdrop-filter: blur(20px) saturate(175%);
     }
 
     @keyframes pin-shake {
@@ -93,8 +96,33 @@
     }
   </style>
 </head>
-<body class="bg-zinc-100 text-zinc-900 dark:bg-[#07080d] dark:text-zinc-100 antialiased selection:bg-[#ff1e42] selection:text-white rm-grid-bg">
+<body class="glass-backdrop min-h-screen text-slate-900 dark:text-slate-100 antialiased selection:bg-sky-500 selection:text-white">
   <div id="app"></div>
+
+  <script>
+    (function setupFatalGuards() {
+      const renderFallback = (msg) => {
+        const root = document.getElementById('app');
+        if (!root || root.innerHTML.trim().length > 0) return;
+        root.innerHTML = `
+          <div class="flex min-h-screen items-center justify-center p-4">
+            <div class="liquid-glass max-w-md rounded-3xl p-6 text-center">
+              <p class="text-sm font-semibold text-slate-900 dark:text-white">RonzFile Recovery</p>
+              <p class="mt-2 text-xs text-slate-600 dark:text-slate-400">${String(msg || 'Reload to retry.')}</p>
+              <button onclick="location.reload()" class="mt-4 rounded-full bg-sky-500 px-5 py-2 text-xs font-semibold text-white">Reload</button>
+            </div>
+          </div>`;
+      };
+      window.addEventListener('error', (ev) => {
+        if (!document.getElementById('app')?.innerHTML.trim()) {
+          renderFallback(ev.message);
+        }
+      });
+      window.addEventListener('unhandledrejection', (ev) => {
+        console.warn('Vault async notice:', ev.reason);
+      });
+    })();
+  </script>
 
   <script type="module">
     import { getApps, initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
@@ -106,6 +134,7 @@
       getDoc,
       getDocFromServer,
       getDocs,
+      getFirestore,
       onSnapshot,
       query,
       serverTimestamp,
@@ -115,7 +144,6 @@
       writeBatch,
     } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
 
-    // ==================== VAULT CONFIG & MULTI-STORE INIT ====================
     const rawConfig = {
       projectId: "rich-aquifer-cdrm3",
       appId: "1:480668488006:web:07b0dae9ef0228b312d547",
@@ -132,10 +160,10 @@
 
     const PRIMARY_VAULT_ID = 'ronzfile_primary';
     const DEFAULT_PASSCODE = '1133';
-    const MAX_FILE_SIZE_BYTES = 5242880; // 5 MiB
-    const CHUNK_RAW_BYTES = 450 * 1024;  // ~600 KB base64 per chunk
-    const STORE_USABLE_CAPACITY_BYTES = 710 * 1024 * 1024; // ~710 MB usable payload per backing store
-    const TOTAL_VAULT_CAPACITY_BYTES = 10 * 1024 * 1024 * 1024; // 10.0 GB vault capacity
+    const MAX_FILE_SIZE_BYTES = 5242880;
+    const CHUNK_RAW_BYTES = 450 * 1024;
+    const STORE_USABLE_CAPACITY_BYTES = 710 * 1024 * 1024;
+    const TOTAL_VAULT_CAPACITY_BYTES = 10 * 1024 * 1024 * 1024;
     const BATCH_LIMIT = 450;
 
     const BLUEPRINT_LIMITS = {
@@ -225,7 +253,6 @@
     }
     void testConnection();
 
-    // ==================== UTILS ====================
     function escapeHtml(str) {
       return String(str ?? '')
         .replace(/&/g, '&amp;')
@@ -492,7 +519,6 @@
       return { totalBytes, totalCount: files.length, items };
     }
 
-    // ==================== MULTI-STORE VAULT SERVICE ====================
     const folderStoreMap = new Map();
     const fileStoreMap = new Map();
     const storeUsedBytes = vaultStores.map(() => 0);
@@ -555,7 +581,7 @@
             return store;
           }
         } catch {
-          // Continue checking remaining stores
+          // Continue
         }
       }
       return vaultStores[0];
@@ -574,7 +600,7 @@
             return store;
           }
         } catch {
-          // Continue checking remaining stores
+          // Continue
         }
       }
       return vaultStores[0];
@@ -704,13 +730,12 @@
       return joinBase64Chunks(sorted.map((c) => c.data));
     }
 
-    // ==================== APPLICATION STATE ====================
     const autostart = new URLSearchParams(window.location.search).get('autostart') === '1';
     const savedPinLen = Number(localStorage.getItem('ronzfile_pin_len') || '4');
     const savedTheme = localStorage.getItem('ronzfile_theme');
 
     const state = {
-      darkMode: savedTheme === null ? true : savedTheme === 'dark',
+      darkMode: savedTheme === 'dark',
       unlocked: autostart,
       passcodeLength: (Number.isFinite(savedPinLen) && savedPinLen >= 4 && savedPinLen <= 8) ? savedPinLen : 4,
       expectedPasscodeHash: '',
@@ -782,6 +807,16 @@
     }
     applyTheme();
 
+    function safeRenderIcons() {
+      try {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      } catch {
+        // Ignore icon errors
+      }
+    }
+
     function showToast(text, kind = 'info') {
       state.toast = { text, kind };
       render();
@@ -793,8 +828,12 @@
     }
 
     function stopVaultSubscriptions() {
-      for (const u of unsubFoldersList) u();
-      for (const u of unsubFilesList) u();
+      for (const u of unsubFoldersList) {
+        try { u(); } catch {}
+      }
+      for (const u of unsubFilesList) {
+        try { u(); } catch {}
+      }
       unsubFoldersList = [];
       unsubFilesList = [];
     }
@@ -864,7 +903,11 @@
             });
             emitFolders();
           },
-          (err) => showToast(err.message, 'error')
+          (err) => {
+            state.loadingVault = false;
+            render();
+            showToast(err.message, 'error');
+          }
         )
       );
 
@@ -890,6 +933,7 @@
             emitFiles();
           },
           (err) => {
+            state.loadingVault = false;
             emitFiles();
             showToast(err.message, 'error');
           }
@@ -911,7 +955,6 @@
       });
     }
 
-    // ==================== ACTIONS ====================
     async function attemptVerifyPin(candidate) {
       if (!candidate || state.pinChecking) return;
       state.pinChecking = true;
@@ -927,7 +970,7 @@
           render();
           return;
         }
-        state.pinError = 'ACCESS DENIED — Invalid passcode.';
+        state.pinError = 'Incorrect passcode. Try again.';
         state.pinShaking = true;
         state.pinDigits = '';
         render();
@@ -1166,14 +1209,13 @@
       }
     }
 
-    // ==================== REDMAGIC OS RENDER FUNCTIONS ====================
     function renderFileTypeIcon(mimeType, name) {
       const group = getFileTypeGroup(mimeType, name);
-      if (group === 'images') return `<i data-lucide="image" class="h-4 w-4 text-[#00e5ff] shrink-0"></i>`;
-      if (group === 'media') return `<i data-lucide="music" class="h-4 w-4 text-amber-400 shrink-0"></i>`;
-      if (group === 'archives') return `<i data-lucide="archive" class="h-4 w-4 text-[#ff1e42] shrink-0"></i>`;
-      if (group === 'documents') return `<i data-lucide="file-text" class="h-4 w-4 text-emerald-400 shrink-0"></i>`;
-      return `<i data-lucide="file" class="h-4 w-4 text-zinc-400 shrink-0"></i>`;
+      if (group === 'images') return `<i data-lucide="image" class="h-4 w-4 text-sky-500 dark:text-sky-400 shrink-0"></i>`;
+      if (group === 'media') return `<i data-lucide="music" class="h-4 w-4 text-violet-500 dark:text-violet-400 shrink-0"></i>`;
+      if (group === 'archives') return `<i data-lucide="archive" class="h-4 w-4 text-amber-500 dark:text-amber-400 shrink-0"></i>`;
+      if (group === 'documents') return `<i data-lucide="file-text" class="h-4 w-4 text-emerald-500 dark:text-emerald-400 shrink-0"></i>`;
+      return `<i data-lucide="file" class="h-4 w-4 text-slate-500 dark:text-slate-400 shrink-0"></i>`;
     }
 
     function renderLockScreen() {
@@ -1182,48 +1224,34 @@
       for (let idx = 0; idx < slotCount; idx++) {
         const filled = idx < state.pinDigits.length;
         const cls = state.pinError
-          ? 'border-[#ff1e42] bg-[#ff1e42]/15 text-[#ff1e42]'
+          ? 'border-rose-400 bg-rose-500/15 text-rose-500'
           : filled
-            ? 'border-[#00e5ff] bg-[#00e5ff]/15 text-[#00e5ff] rm-glow-cyan'
-            : 'border-zinc-300 dark:border-zinc-800 bg-white/80 dark:bg-[#0d1018] text-zinc-500';
-        slotsHtml += `<div class="flex h-12 w-11 items-center justify-center border text-lg font-bold transition-all font-mono-tabular rm-chamfer-sm ${cls}">${filled ? '■' : '·'}</div>`;
+            ? 'border-sky-400/80 bg-sky-500/20 text-sky-600 dark:text-sky-300 shadow-xs'
+            : 'border-white/80 dark:border-white/15 bg-white/60 dark:bg-white/5 text-slate-400';
+        slotsHtml += `<div class="flex h-12 w-11 items-center justify-center rounded-2xl border text-base font-bold transition-all font-mono-tabular ${cls}">${filled ? '●' : '·'}</div>`;
       }
 
       const digitsButtons = ['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((n) => `
         <button type="button" data-action="pin-digit" data-digit="${n}" aria-label="Digit ${n}"
-          class="flex h-14 items-center justify-center border border-zinc-200 dark:border-zinc-800/90 bg-zinc-50 dark:bg-[#0f131d] text-lg font-bold text-zinc-900 dark:text-zinc-100 transition-all hover:border-[#ff1e42]/70 hover:bg-[#ff1e42]/10 active:scale-[0.98] font-mono-tabular rm-chamfer-sm">
+          class="liquid-pill flex h-14 items-center justify-center rounded-full border border-white/80 dark:border-white/12 bg-white/75 dark:bg-white/[0.07] text-lg font-semibold text-slate-900 dark:text-white transition-all hover:bg-white dark:hover:bg-white/15 active:scale-95 font-mono-tabular">
           ${n}
         </button>
       `).join('');
 
       return `
         <main class="relative flex min-h-screen flex-col items-center justify-center px-4 py-8">
-          <div class="absolute right-4 top-4 sm:right-6 sm:top-6 flex items-center gap-2">
-            <span class="hidden sm:inline-flex items-center gap-1.5 border border-[#00e5ff]/30 bg-[#00e5ff]/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#00e5ff] font-mono-tabular rm-chamfer-sm">
-              <span class="h-1.5 w-1.5 rounded-full bg-[#00e5ff] animate-pulse"></span>
-              SEC-LOCK READY
-            </span>
-            <button type="button" data-action="toggle-theme" aria-label="Toggle theme"
-              class="inline-flex h-10 w-10 items-center justify-center border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0d1018] text-zinc-700 dark:text-zinc-300 transition-colors hover:border-[#ff1e42] hover:text-[#ff1e42] rm-chamfer-sm">
-              <i data-lucide="${state.darkMode ? 'sun' : 'moon'}" class="h-4 w-4"></i>
-            </button>
-          </div>
+          <button type="button" data-action="toggle-theme" aria-label="Toggle theme"
+            class="liquid-glass fixed right-4 top-4 sm:right-6 sm:top-6 inline-flex h-10 w-10 items-center justify-center rounded-full text-slate-700 dark:text-slate-200 transition-colors hover:bg-white dark:hover:bg-white/15">
+            <i data-lucide="${state.darkMode ? 'sun' : 'moon'}" class="h-4 w-4"></i>
+          </button>
 
-          <section aria-label="RonzFile Passcode Lock" class="relative w-full max-w-sm border border-[#ff1e42]/40 dark:border-[#ff1e42]/35 bg-white/95 dark:bg-[#0b0e16]/95 p-6 sm:p-8 rm-chamfer-lg rm-glow-crimson">
-            <div class="mb-5 flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800/90 pb-3">
-              <div class="flex items-center gap-1.5">
-                <span class="h-2 w-5 bg-[#ff1e42]"></span>
-                <span class="h-2 w-2 bg-[#00e5ff]"></span>
-              </div>
-              <span class="text-[10px] font-bold uppercase tracking-widest text-[#ff1e42] font-mono-tabular">REDMAGIC // VAULT</span>
-            </div>
-
+          <section aria-label="RonzFile Passcode Lock" class="liquid-glass w-full max-w-sm rounded-[2rem] p-6 sm:p-8">
             <div class="flex flex-col items-center text-center">
-              <div class="flex h-12 w-12 items-center justify-center bg-[#ff1e42] text-white rm-chamfer-sm rm-glow-crimson">
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-400 to-indigo-600 text-white shadow-lg shadow-sky-500/25">
                 <i data-lucide="shield-check" class="h-6 w-6"></i>
               </div>
-              <h1 class="mt-4 text-2xl font-bold uppercase tracking-wider text-zinc-900 dark:text-white font-display-rm">RonzFile</h1>
-              <p class="mt-1 text-xs text-zinc-500 dark:text-zinc-400">Authenticate with passcode to access command storage</p>
+              <h1 class="mt-4 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">RonzFile</h1>
+              <p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400">Enter your passcode to unlock your vault</p>
             </div>
 
             <div class="mt-6 flex items-center justify-center gap-3 ${state.pinShaking ? 'animate-pin-shake' : ''}">
@@ -1232,30 +1260,30 @@
 
             <div class="mt-3 min-h-[20px] text-center" role="alert">
               ${state.pinError
-                ? `<p class="text-xs font-semibold tracking-wide text-[#ff1e42] font-mono-tabular">${escapeHtml(state.pinError)}</p>`
-                : `<p class="text-[11px] uppercase tracking-wider text-zinc-400 dark:text-zinc-500 font-mono-tabular">Keypad or keyboard input</p>`}
+                ? `<p class="text-xs font-medium text-rose-500">${escapeHtml(state.pinError)}</p>`
+                : `<p class="text-xs text-slate-500 dark:text-slate-400">Use the keypad or type on your keyboard</p>`}
             </div>
 
             <div class="mt-4 grid grid-cols-3 gap-2.5">
               ${digitsButtons}
               <button type="button" data-action="pin-clear" aria-label="Clear passcode"
-                class="flex h-14 items-center justify-center border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-[#0b0e16] text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-300 transition-colors hover:border-zinc-400 dark:hover:border-zinc-600 font-mono-tabular rm-chamfer-sm">
-                CLR
+                class="liquid-pill flex h-14 items-center justify-center rounded-full border border-white/70 dark:border-white/10 bg-white/50 dark:bg-white/[0.04] text-xs font-semibold text-slate-700 dark:text-slate-300 transition-colors hover:bg-white/85 dark:hover:bg-white/10">
+                Clear
               </button>
               <button type="button" data-action="pin-digit" data-digit="0" aria-label="Digit 0"
-                class="flex h-14 items-center justify-center border border-zinc-200 dark:border-zinc-800/90 bg-zinc-50 dark:bg-[#0f131d] text-lg font-bold text-zinc-900 dark:text-zinc-100 transition-all hover:border-[#ff1e42]/70 hover:bg-[#ff1e42]/10 active:scale-[0.98] font-mono-tabular rm-chamfer-sm">
+                class="liquid-pill flex h-14 items-center justify-center rounded-full border border-white/80 dark:border-white/12 bg-white/75 dark:bg-white/[0.07] text-lg font-semibold text-slate-900 dark:text-white transition-all hover:bg-white dark:hover:bg-white/15 active:scale-95 font-mono-tabular">
                 0
               </button>
               <button type="button" data-action="pin-backspace" aria-label="Delete last digit"
-                class="flex h-14 items-center justify-center border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-[#0b0e16] text-zinc-600 dark:text-zinc-300 transition-colors hover:border-[#ff1e42]/60 hover:text-[#ff1e42] rm-chamfer-sm">
+                class="liquid-pill flex h-14 items-center justify-center rounded-full border border-white/70 dark:border-white/10 bg-white/50 dark:bg-white/[0.04] text-slate-700 dark:text-slate-300 transition-colors hover:bg-white/85 dark:hover:bg-white/10">
                 <i data-lucide="delete" class="h-5 w-5"></i>
               </button>
             </div>
 
             ${(state.pinDigits.length > 0 && state.pinDigits.length !== state.passcodeLength) ? `
               <button type="button" data-action="pin-submit" ${state.pinChecking || state.pinDigits.length < 4 ? 'disabled' : ''}
-                class="mt-3.5 w-full bg-[#ff1e42] px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-[#e01435] disabled:opacity-50 font-mono-tabular rm-chamfer-sm">
-                Engage Unlock
+                class="mt-3.5 w-full rounded-full bg-gradient-to-r from-sky-500 to-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-sky-500/25 transition-opacity hover:opacity-95 disabled:opacity-50">
+                Unlock Vault
               </button>
             ` : ''}
           </section>
@@ -1267,13 +1295,19 @@
       if (state.loadingVault) return '';
       const breakdown = calculateUsageBreakdown(state.files);
       const summary = calculateStorageSummary(state.files);
-      const usedRatio = summary.capacityBytes > 0 ? Math.min(100, (breakdown.totalBytes / summary.capacityBytes) * 100) : 0;
+      const rawLimitPercent = summary.capacityBytes > 0 ? (breakdown.totalBytes / summary.capacityBytes) * 100 : 0;
+      const limitPercentLabel = rawLimitPercent === 0
+        ? '0%'
+        : rawLimitPercent < 0.1
+          ? '<0.1%'
+          : `${rawLimitPercent.toFixed(1)}%`;
+      const visualFillPercent = Math.min(100, rawLimitPercent);
 
       const groupColors = {
         documents: { stroke: '#10B981', bg: 'bg-emerald-500' },
-        images: { stroke: '#00E5FF', bg: 'bg-[#00e5ff]' },
-        media: { stroke: '#F59E0B', bg: 'bg-amber-500' },
-        archives: { stroke: '#FF1E42', bg: 'bg-[#ff1e42]' },
+        images: { stroke: '#0EA5E9', bg: 'bg-sky-500' },
+        media: { stroke: '#8B5CF6', bg: 'bg-violet-500' },
+        archives: { stroke: '#F59E0B', bg: 'bg-amber-500' },
         other: { stroke: '#94A3B8', bg: 'bg-slate-400' },
       };
       const filterableGroups = new Set(['documents', 'images', 'media', 'archives']);
@@ -1284,10 +1318,14 @@
       if (state.usageChartOpen) {
         if (breakdown.items.length === 0) {
           bodyHtml = `
-            <div class="border-t border-zinc-200 dark:border-zinc-800/90 px-4 py-4">
-              <p class="text-xs text-zinc-500 dark:text-zinc-400 font-mono-tabular">
-                No files stored yet. Upload files to monitor category telemetry.
-              </p>
+            <div class="border-t border-white/60 dark:border-white/10 px-4 py-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 font-mono-tabular">
+                <span>Used: ${formatBytes(breakdown.totalBytes)} / Limit: ${formatBytes(summary.capacityBytes)}</span>
+                <span class="font-semibold text-sky-600 dark:text-sky-400">${limitPercentLabel} of limit</span>
+              </div>
+              <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-200/80 dark:bg-white/10">
+                <div class="h-full rounded-full bg-sky-500" style="width: 0%"></div>
+              </div>
             </div>`;
         } else {
           let accumulated = 0;
@@ -1296,7 +1334,7 @@
             const dashLength = fraction * circumference;
             const dashOffset = -accumulated * circumference;
             accumulated += fraction;
-            return `<circle cx="48" cy="48" r="${radius}" fill="none" stroke="${groupColors[item.group].stroke}" stroke-width="11" stroke-dasharray="${dashLength} ${circumference}" stroke-dashoffset="${dashOffset}"><title>${item.label}: ${formatBytes(item.bytes)} (${item.count})</title></circle>`;
+            return `<circle cx="48" cy="48" r="${radius}" fill="none" stroke="${groupColors[item.group].stroke}" stroke-width="11" stroke-dasharray="${dashLength} ${circumference}" stroke-dashoffset="${dashOffset}"><title>${item.label}: ${formatBytes(item.bytes)} (${item.percent}%)</title></circle>`;
           }).join('');
 
           const barSegmentsHtml = breakdown.items.map((item) =>
@@ -1307,41 +1345,42 @@
             const canFilter = filterableGroups.has(item.group);
             const isActive = canFilter && state.activeCategory === item.group;
             const inner = `
-              <span class="flex items-center gap-2 min-w-0 text-zinc-700 dark:text-zinc-200">
-                <span class="h-2.5 w-2.5 shrink-0 ${groupColors[item.group].bg}"></span>
+              <span class="flex items-center gap-2 min-w-0 text-slate-700 dark:text-slate-200">
+                <span class="h-2.5 w-2.5 shrink-0 rounded-full ${groupColors[item.group].bg}"></span>
                 <span class="truncate font-medium">${item.label}</span>
-                <span class="text-zinc-400 font-mono-tabular">(${item.count})</span>
+                <span class="text-sky-600 dark:text-sky-400 font-mono-tabular font-semibold">${item.percent}%</span>
               </span>
-              <span class="shrink-0 font-mono-tabular text-zinc-500 dark:text-zinc-400">${formatBytes(item.bytes)}</span>
+              <span class="shrink-0 font-mono-tabular text-slate-500 dark:text-slate-400">${formatBytes(item.bytes)}</span>
             `;
             if (canFilter) {
               return `<button type="button" data-action="select-category" data-category="${isActive ? 'all' : item.group}"
-                class="flex items-center justify-between gap-2 px-2 py-1 text-left text-xs transition-colors rm-chamfer-sm ${isActive ? 'bg-[#ff1e42]/15 text-[#ff1e42] border border-[#ff1e42]/40' : 'hover:bg-zinc-100 dark:hover:bg-zinc-800/70'}">
+                class="flex items-center justify-between gap-2 rounded-full px-3 py-1 text-left text-xs transition-colors ${isActive ? 'bg-sky-500/20 text-sky-700 dark:text-sky-300 ring-1 ring-sky-400/50' : 'hover:bg-white/75 dark:hover:bg-white/10'}">
                 ${inner}
               </button>`;
             }
-            return `<div class="flex items-center justify-between gap-2 px-2 py-1 text-xs">${inner}</div>`;
+            return `<div class="flex items-center justify-between gap-2 px-3 py-1 text-xs">${inner}</div>`;
           }).join('');
 
           bodyHtml = `
-            <div class="border-t border-zinc-200 dark:border-zinc-800/90 px-4 py-4">
+            <div class="border-t border-white/60 dark:border-white/10 px-4 py-4">
               <div class="flex flex-col sm:flex-row sm:items-center gap-5">
                 <div class="relative flex h-24 w-24 shrink-0 items-center justify-center self-center sm:self-auto">
                   <svg viewBox="0 0 96 96" class="h-24 w-24 -rotate-90" role="img" aria-label="Storage distribution donut chart">
-                    <circle cx="48" cy="48" r="${radius}" fill="none" stroke="currentColor" stroke-width="11" class="text-zinc-200 dark:text-zinc-800" />
+                    <circle cx="48" cy="48" r="${radius}" fill="none" stroke="currentColor" stroke-width="11" class="text-slate-300/60 dark:text-white/10" />
                     ${circlesHtml}
                   </svg>
                   <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span class="text-[11px] font-bold text-zinc-900 dark:text-white font-mono-tabular">${formatBytes(breakdown.totalBytes)}</span>
+                    <span class="text-[11px] font-bold text-slate-900 dark:text-white font-mono-tabular">${limitPercentLabel}</span>
+                    <span class="text-[10px] text-slate-500 dark:text-slate-400 font-mono-tabular">${formatBytes(breakdown.totalBytes)}</span>
                   </div>
                 </div>
                 <div class="flex-1 min-w-0 space-y-3">
                   <div class="space-y-1">
-                    <div class="flex items-center justify-between text-[11px] font-mono-tabular text-zinc-500 dark:text-zinc-400">
-                      <span>CAPACITY LOAD</span>
-                      <span>${usedRatio.toFixed(1)}%</span>
+                    <div class="flex items-center justify-between text-xs font-mono-tabular">
+                      <span class="text-slate-600 dark:text-slate-300">${formatBytes(breakdown.totalBytes)} / ${formatBytes(summary.capacityBytes)} limit</span>
+                      <span class="font-semibold text-sky-600 dark:text-sky-400">${limitPercentLabel}</span>
                     </div>
-                    <div class="flex h-2 w-full overflow-hidden bg-zinc-200 dark:bg-zinc-800">${barSegmentsHtml}</div>
+                    <div class="flex h-2 w-full overflow-hidden rounded-full bg-slate-200/80 dark:bg-white/10">${barSegmentsHtml}</div>
                   </div>
                   <div class="grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-2">${legendHtml}</div>
                 </div>
@@ -1351,19 +1390,18 @@
       }
 
       return `
-        <section aria-label="Storage usage chart" class="border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0b0e16] rm-chamfer-md">
+        <section aria-label="Storage usage chart" class="liquid-glass rounded-3xl">
           <div class="flex items-center justify-between gap-2 px-4 py-3">
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="h-2 w-2 bg-[#ff1e42] shrink-0"></span>
-              <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-900 dark:text-white font-display-rm whitespace-nowrap">Storage Telemetry</h2>
-              <span class="text-xs text-zinc-500 dark:text-zinc-400 font-mono-tabular whitespace-nowrap">
-                ${formatBytes(breakdown.totalBytes)} / ${formatBytes(summary.capacityBytes)} · ${breakdown.totalCount} ${breakdown.totalCount === 1 ? 'file' : 'files'}
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
+              <h2 class="text-sm font-semibold text-slate-900 dark:text-white whitespace-nowrap">Storage Usage</h2>
+              <span class="text-xs text-slate-600 dark:text-slate-400 font-mono-tabular whitespace-nowrap">
+                ${formatBytes(breakdown.totalBytes)} / ${formatBytes(summary.capacityBytes)} (${limitPercentLabel})
               </span>
             </div>
             <button type="button" data-action="toggle-usage-chart"
-              class="inline-flex h-8 items-center gap-1 px-2.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-300 transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-[#00e5ff] whitespace-nowrap shrink-0 font-mono-tabular rm-chamfer-sm">
+              class="liquid-pill inline-flex h-8 items-center gap-1 rounded-full px-3 text-xs font-medium text-slate-600 dark:text-slate-300 transition-colors hover:bg-white/80 dark:hover:bg-white/10 whitespace-nowrap shrink-0">
               <span class="sm:hidden">${state.usageChartOpen ? 'Hide' : 'Show'}</span>
-              <span class="hidden sm:inline">${state.usageChartOpen ? 'Collapse' : 'Expand'}</span>
+              <span class="hidden sm:inline">${state.usageChartOpen ? 'Hide chart' : 'Show chart'}</span>
               <i data-lucide="${state.usageChartOpen ? 'chevron-up' : 'chevron-down'}" class="h-3.5 w-3.5"></i>
             </button>
           </div>
@@ -1374,7 +1412,7 @@
 
     function renderFileBrowser() {
       if (state.loadingVault) {
-        return `<div class="space-y-2">${Array.from({ length: 5 }).map(() => `<div class="h-12 animate-pulse border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0b0e16] rm-chamfer-sm"></div>`).join('')}</div>`;
+        return `<div class="space-y-2.5">${Array.from({ length: 5 }).map(() => `<div class="liquid-glass h-14 animate-pulse rounded-3xl"></div>`).join('')}</div>`;
       }
 
       const visibleFolders = getVisibleFolders();
@@ -1384,21 +1422,21 @@
 
       if (visibleFolders.length === 0 && visibleFiles.length === 0) {
         return `
-          <div class="flex flex-col items-center justify-center border border-dashed border-zinc-300 dark:border-zinc-800 bg-white/90 dark:bg-[#0b0e16]/90 px-6 py-16 text-center rm-chamfer-lg">
-            <div class="flex h-12 w-12 items-center justify-center border border-[#00e5ff]/40 bg-[#00e5ff]/10 text-[#00e5ff] rm-chamfer-sm">
+          <div class="liquid-glass flex flex-col items-center justify-center rounded-[2rem] border-dashed px-6 py-16 text-center">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-500/15 text-sky-500 dark:text-sky-400">
               <i data-lucide="upload" class="h-5 w-5"></i>
             </div>
-            <h2 class="mt-4 text-base font-bold uppercase tracking-wider text-zinc-900 dark:text-white font-display-rm">
-              ${state.searchQuery ? 'No matching entries' : 'Sector empty'}
+            <h2 class="mt-4 text-base font-semibold text-slate-900 dark:text-white">
+              ${state.searchQuery ? 'No matching items' : 'Nothing here yet'}
             </h2>
-            <p class="mt-1.5 max-w-sm text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+            <p class="mt-1.5 max-w-sm text-xs sm:text-sm text-slate-500 dark:text-slate-400">
               ${state.searchQuery
-                ? `No files or folders matched "${escapeHtml(state.searchQuery)}". Try another keyword.`
-                : 'Upload documents, images, media, or archives (up to 5 MB per file) or drag them into this sector.'}
+                ? `No files or folders matched "${escapeHtml(state.searchQuery)}". Try another search term.`
+                : 'Upload documents, images, audio, video, or archives (up to 5 MB per file) or drag them here.'}
             </p>
             ${state.searchQuery
-              ? `<button type="button" data-action="clear-search" class="mt-5 border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-[#0f131d] px-4 py-2 text-xs font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-200 transition-colors hover:border-[#00e5ff] font-mono-tabular rm-chamfer-sm">Clear Filter</button>`
-              : `<button type="button" data-action="trigger-upload" class="mt-5 inline-flex items-center gap-2 bg-[#ff1e42] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#e01435] font-mono-tabular rm-chamfer-sm"><i data-lucide="upload" class="h-4 w-4"></i>Upload File</button>`}
+              ? `<button type="button" data-action="clear-search" class="liquid-pill mt-5 rounded-full border border-white/70 dark:border-white/15 bg-white/80 dark:bg-white/10 px-5 py-2 text-xs font-semibold text-slate-800 dark:text-slate-200 transition-colors hover:bg-white dark:hover:bg-white/15">Clear Search</button>`
+              : `<button type="button" data-action="trigger-upload" class="mt-5 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-sky-500 to-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-sky-500/25 transition-opacity hover:opacity-95"><i data-lucide="upload" class="h-4 w-4"></i>Upload File</button>`}
           </div>`;
       }
 
@@ -1408,40 +1446,40 @@
 
       const floatingToolbar = selectedCount > 0 ? `
         <div role="region" aria-label="Bulk file actions"
-          class="fixed bottom-4 left-1/2 z-40 w-[calc(100vw-1.5rem)] max-w-2xl -translate-x-1/2 border border-[#ff1e42]/60 bg-white dark:bg-[#0d1018] px-3.5 py-2.5 rm-chamfer-md rm-glow-crimson">
+          class="liquid-glass fixed bottom-4 left-1/2 z-40 w-[calc(100vw-1.5rem)] max-w-2xl -translate-x-1/2 rounded-full px-4 py-2.5 shadow-2xl">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <span class="text-xs sm:text-sm font-bold text-[#ff1e42] font-mono-tabular whitespace-nowrap">${selectedCount} SELECTED</span>
+              <span class="text-xs sm:text-sm font-semibold text-sky-600 dark:text-sky-400 whitespace-nowrap">${selectedCount} selected</span>
               <button type="button" data-action="clear-selection" aria-label="Clear selection"
-                class="inline-flex h-8 w-8 items-center justify-center text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-white rm-chamfer-sm">
+                class="inline-flex h-8 w-8 items-center justify-center rounded-full text-slate-500 hover:bg-white/70 dark:hover:bg-white/10 hover:text-slate-900 dark:hover:text-white">
                 <i data-lucide="x" class="h-4 w-4"></i>
               </button>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <div class="flex items-center gap-1.5">
                 <select id="bulk-target-folder" ${state.bulkBusy ? 'disabled' : ''}
-                  class="h-9 max-w-[160px] border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-[#07080d] px-2.5 text-xs font-medium text-zinc-800 dark:text-zinc-200 focus:border-[#00e5ff] focus:outline-none rm-chamfer-sm">
+                  class="h-9 max-w-[160px] rounded-full border border-white/70 dark:border-white/15 bg-white/80 dark:bg-white/10 px-3 text-xs font-medium text-slate-800 dark:text-slate-200 focus:border-sky-400 focus:outline-none">
                   <option value="root" ${state.bulkTargetFolderId === 'root' ? 'selected' : ''}>All Files (Root)</option>
                   ${folderOptionsHtml}
                 </select>
                 <button type="button" data-action="bulk-move" ${state.bulkBusy ? 'disabled' : ''}
-                  class="inline-flex h-9 items-center gap-1.5 border border-[#00e5ff]/50 bg-[#00e5ff]/10 px-3 text-xs font-bold uppercase tracking-wider text-[#0088a8] dark:text-[#00e5ff] transition-colors hover:bg-[#00e5ff]/20 disabled:opacity-50 whitespace-nowrap font-mono-tabular rm-chamfer-sm">
+                  class="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/70 dark:border-white/15 bg-white/80 dark:bg-white/10 px-3.5 text-xs font-semibold text-slate-800 dark:text-slate-200 transition-colors hover:bg-white dark:hover:bg-white/15 disabled:opacity-50 whitespace-nowrap">
                   <i data-lucide="folder-input" class="h-3.5 w-3.5"></i><span>Move</span>
                 </button>
               </div>
               ${state.confirmBulkDelete ? `
                 <div class="flex items-center gap-1.5">
                   <button type="button" data-action="bulk-delete-confirm" ${state.bulkBusy ? 'disabled' : ''}
-                    class="inline-flex h-9 items-center bg-[#ff1e42] px-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#e01435] disabled:opacity-50 whitespace-nowrap font-mono-tabular rm-chamfer-sm">
+                    class="inline-flex h-9 items-center rounded-full bg-rose-600 px-3.5 text-xs font-semibold text-white hover:bg-rose-700 disabled:opacity-50 whitespace-nowrap">
                     Confirm (${selectedCount})
                   </button>
                   <button type="button" data-action="bulk-delete-cancel" ${state.bulkBusy ? 'disabled' : ''}
-                    class="inline-flex h-9 items-center border border-zinc-300 dark:border-zinc-700 px-2.5 text-xs font-medium text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 rm-chamfer-sm">
+                    class="inline-flex h-9 items-center rounded-full border border-white/60 dark:border-white/15 px-3 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-white/10">
                     Cancel
                   </button>
                 </div>` : `
                 <button type="button" data-action="bulk-delete-ask" ${state.bulkBusy ? 'disabled' : ''}
-                  class="inline-flex h-9 items-center gap-1.5 bg-[#ff1e42] px-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#e01435] disabled:opacity-50 whitespace-nowrap font-mono-tabular rm-chamfer-sm">
+                  class="inline-flex h-9 items-center gap-1.5 rounded-full bg-rose-600 px-3.5 text-xs font-semibold text-white transition-colors hover:bg-rose-700 disabled:opacity-50 whitespace-nowrap">
                   <i data-lucide="trash-2" class="h-3.5 w-3.5"></i><span>Delete</span>
                 </button>`}
             </div>
@@ -1451,26 +1489,26 @@
       if (state.viewMode === 'grid') {
         const foldersGridHtml = visibleFolders.length > 0 ? `
           <section aria-label="Folders">
-            <h2 class="mb-3 text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 font-display-rm">Folders (${visibleFolders.length})</h2>
+            <h2 class="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Folders</h2>
             <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               ${visibleFolders.map((folder) => `
-                <div class="flex items-center justify-between gap-2 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0b0e16] p-3.5 transition-colors hover:border-[#00e5ff]/60 rm-chamfer-md">
+                <div class="liquid-glass flex items-center justify-between gap-2 rounded-3xl p-3.5 transition-transform hover:-translate-y-0.5">
                   <button type="button" data-action="open-folder" data-id="${escapeHtml(folder.id)}" class="flex min-w-0 flex-1 items-center gap-3 text-left">
-                    <div class="flex h-9 w-9 items-center justify-center border border-[#00e5ff]/30 bg-[#00e5ff]/10 text-[#00e5ff] rm-chamfer-sm shrink-0">
-                      <i data-lucide="folder" class="h-4 w-4"></i>
+                    <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-sky-500/15 text-sky-500 dark:text-sky-400 shrink-0">
+                      <i data-lucide="folder" class="h-5 w-5"></i>
                     </div>
                     <div class="min-w-0">
-                      <p class="truncate text-sm font-semibold text-zinc-900 dark:text-white">${escapeHtml(folder.name)}</p>
-                      <p class="text-[11px] text-zinc-500 dark:text-zinc-400 font-mono-tabular">DIR · ${formatShortDate(folder.updatedAt)}</p>
+                      <p class="truncate text-sm font-semibold text-slate-900 dark:text-white">${escapeHtml(folder.name)}</p>
+                      <p class="text-xs text-slate-500 dark:text-slate-400">Folder · ${formatShortDate(folder.updatedAt)}</p>
                     </div>
                   </button>
                   ${state.confirmItemId === folder.id ? `
                     <div class="flex items-center gap-1 shrink-0">
-                      <button type="button" data-action="delete-folder-confirm" data-id="${escapeHtml(folder.id)}" class="inline-flex h-8 items-center bg-[#ff1e42] px-2.5 text-xs font-bold text-white hover:bg-[#e01435] rm-chamfer-sm">Del</button>
-                      <button type="button" data-action="cancel-confirm-item" class="inline-flex h-8 items-center border border-zinc-300 dark:border-zinc-700 px-2 text-xs text-zinc-600 dark:text-zinc-300 rm-chamfer-sm">No</button>
+                      <button type="button" data-action="delete-folder-confirm" data-id="${escapeHtml(folder.id)}" class="inline-flex h-8 items-center rounded-full bg-rose-600 px-3 text-xs font-semibold text-white hover:bg-rose-700">Delete</button>
+                      <button type="button" data-action="cancel-confirm-item" class="inline-flex h-8 items-center rounded-full border border-white/60 dark:border-white/15 px-2.5 text-xs text-slate-700 dark:text-slate-300">Cancel</button>
                     </div>` : `
                     <button type="button" data-action="ask-confirm-item" data-id="${escapeHtml(folder.id)}" aria-label="Delete folder"
-                      class="inline-flex h-9 w-9 shrink-0 items-center justify-center text-zinc-400 transition-colors hover:bg-[#ff1e42]/15 hover:text-[#ff1e42] rm-chamfer-sm">
+                      class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-rose-500/15 hover:text-rose-500">
                       <i data-lucide="trash-2" class="h-4 w-4"></i>
                     </button>`}
                 </div>
@@ -1481,9 +1519,9 @@
         const filesGridHtml = visibleFiles.length > 0 ? `
           <section aria-label="Files">
             <div class="mb-3 flex items-center justify-between gap-2">
-              <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 font-display-rm">Files (${visibleFiles.length})</h2>
-              <label class="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-zinc-600 dark:text-zinc-400">
-                <input type="checkbox" data-action="toggle-select-all" ${allVisibleSelected ? 'checked' : ''} class="h-4 w-4 border-zinc-300 text-[#ff1e42] focus:ring-[#ff1e42] dark:border-zinc-600" />
+              <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Files</h2>
+              <label class="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-400">
+                <input type="checkbox" data-action="toggle-select-all" ${allVisibleSelected ? 'checked' : ''} class="h-4 w-4 rounded border-slate-300 text-sky-500 focus:ring-sky-500 dark:border-slate-600" />
                 <span>Select all</span>
               </label>
             </div>
@@ -1492,40 +1530,40 @@
                 const extLabel = getTypeBadgeLabel(file.mimeType, file.name);
                 const selected = state.selectedFileIds.has(file.id);
                 return `
-                  <article class="flex flex-col justify-between border p-4 transition-colors rm-chamfer-md ${selected ? 'border-[#ff1e42] bg-[#ff1e42]/10' : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0b0e16] hover:border-[#ff1e42]/50'}">
+                  <article class="liquid-glass flex flex-col justify-between rounded-3xl p-4 transition-all ${selected ? 'ring-2 ring-sky-400' : 'hover:-translate-y-0.5'}">
                     <div>
                       <div class="flex w-full items-center justify-between">
                         <div class="flex items-center gap-2.5">
-                          <input type="checkbox" data-action="toggle-select-file" data-id="${escapeHtml(file.id)}" ${selected ? 'checked' : ''} class="h-4 w-4 cursor-pointer border-zinc-300 text-[#ff1e42] focus:ring-[#ff1e42] dark:border-zinc-600" />
-                          <div class="flex h-9 w-9 items-center justify-center border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#0f131d] rm-chamfer-sm">
+                          <input type="checkbox" data-action="toggle-select-file" data-id="${escapeHtml(file.id)}" ${selected ? 'checked' : ''} class="h-4 w-4 cursor-pointer rounded border-slate-300 text-sky-500 focus:ring-sky-500 dark:border-slate-600" />
+                          <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/80 dark:bg-white/10">
                             ${renderFileTypeIcon(file.mimeType, file.name)}
                           </div>
                         </div>
-                        <span class="text-[11px] font-bold uppercase text-[#0088a8] dark:text-[#00e5ff] font-mono-tabular">${extLabel}</span>
+                        <span class="rounded-full bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-semibold uppercase text-sky-700 dark:text-sky-300 font-mono-tabular">${extLabel}</span>
                       </div>
                       <button type="button" data-action="preview-file" data-id="${escapeHtml(file.id)}" class="mt-3 block w-full text-left">
-                        <h3 class="w-full truncate text-sm font-semibold text-zinc-900 dark:text-white">${escapeHtml(file.name)}</h3>
-                        <p class="mt-1 text-xs text-zinc-500 dark:text-zinc-400 font-mono-tabular">${formatBytes(file.size)} · ${formatShortDate(file.updatedAt)}</p>
+                        <h3 class="w-full truncate text-sm font-semibold text-slate-900 dark:text-white">${escapeHtml(file.name)}</h3>
+                        <p class="mt-1 text-xs text-slate-500 dark:text-slate-400 font-mono-tabular">${formatBytes(file.size)} · ${formatShortDate(file.updatedAt)}</p>
                       </button>
                     </div>
-                    <div class="mt-4 flex items-center justify-between border-t border-zinc-200 dark:border-zinc-800/90 pt-2.5">
+                    <div class="mt-4 flex items-center justify-between border-t border-white/60 dark:border-white/10 pt-2.5">
                       <button type="button" data-action="toggle-star" data-id="${escapeHtml(file.id)}"
-                        class="inline-flex h-9 w-9 items-center justify-center transition-colors rm-chamfer-sm ${file.starred ? 'text-amber-400 bg-amber-400/10' : 'text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-white'}">
+                        class="inline-flex h-9 w-9 items-center justify-center rounded-full transition-colors ${file.starred ? 'text-amber-400 bg-amber-400/15' : 'text-slate-400 hover:bg-white/70 dark:hover:bg-white/10 hover:text-slate-900 dark:hover:text-white'}">
                         <i data-lucide="star" class="h-4 w-4 ${file.starred ? 'fill-current' : ''}"></i>
                       </button>
                       <div class="flex items-center gap-1">
-                        <button type="button" data-action="preview-file" data-id="${escapeHtml(file.id)}" class="inline-flex h-9 w-9 items-center justify-center text-zinc-500 dark:text-zinc-400 transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-[#00e5ff] rm-chamfer-sm">
+                        <button type="button" data-action="preview-file" data-id="${escapeHtml(file.id)}" class="inline-flex h-9 w-9 items-center justify-center rounded-full text-slate-500 dark:text-slate-400 transition-colors hover:bg-white/70 dark:hover:bg-white/10 hover:text-slate-900 dark:hover:text-white">
                           <i data-lucide="eye" class="h-4 w-4"></i>
                         </button>
-                        <button type="button" data-action="download-file" data-id="${escapeHtml(file.id)}" class="inline-flex h-9 w-9 items-center justify-center text-zinc-500 dark:text-zinc-400 transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-[#00e5ff] rm-chamfer-sm">
+                        <button type="button" data-action="download-file" data-id="${escapeHtml(file.id)}" class="inline-flex h-9 w-9 items-center justify-center rounded-full text-slate-500 dark:text-slate-400 transition-colors hover:bg-white/70 dark:hover:bg-white/10 hover:text-slate-900 dark:hover:text-white">
                           <i data-lucide="download" class="h-4 w-4"></i>
                         </button>
                         ${state.confirmItemId === file.id ? `
                           <div class="flex items-center gap-1">
-                            <button type="button" data-action="delete-file-confirm" data-id="${escapeHtml(file.id)}" class="inline-flex h-8 items-center bg-[#ff1e42] px-2.5 text-xs font-bold text-white hover:bg-[#e01435] rm-chamfer-sm">Del</button>
-                            <button type="button" data-action="cancel-confirm-item" class="inline-flex h-8 items-center border border-zinc-300 dark:border-zinc-700 px-2 text-xs text-zinc-600 dark:text-zinc-300 rm-chamfer-sm">No</button>
+                            <button type="button" data-action="delete-file-confirm" data-id="${escapeHtml(file.id)}" class="inline-flex h-8 items-center rounded-full bg-rose-600 px-3 text-xs font-semibold text-white hover:bg-rose-700">Delete</button>
+                            <button type="button" data-action="cancel-confirm-item" class="inline-flex h-8 items-center rounded-full border border-white/60 dark:border-white/15 px-2.5 text-xs text-slate-700 dark:text-slate-300">Cancel</button>
                           </div>` : `
-                          <button type="button" data-action="ask-confirm-item" data-id="${escapeHtml(file.id)}" class="inline-flex h-9 w-9 items-center justify-center text-zinc-400 transition-colors hover:bg-[#ff1e42]/15 hover:text-[#ff1e42] rm-chamfer-sm">
+                          <button type="button" data-action="ask-confirm-item" data-id="${escapeHtml(file.id)}" class="inline-flex h-9 w-9 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-rose-500/15 hover:text-rose-500">
                             <i data-lucide="trash-2" class="h-4 w-4"></i>
                           </button>`}
                       </div>
@@ -1539,23 +1577,23 @@
       }
 
       const foldersListHtml = visibleFolders.map((folder) => `
-        <li class="flex sm:grid sm:grid-cols-[28px_1fr_110px_130px_136px] items-center justify-between gap-3 px-4 py-2.5 transition-colors hover:bg-zinc-50 dark:hover:bg-[#101522]">
+        <li class="flex sm:grid sm:grid-cols-[28px_1fr_110px_130px_136px] items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-white/60 dark:hover:bg-white/[0.05]">
           <span class="hidden sm:block h-4 w-4"></span>
           <button type="button" data-action="open-folder" data-id="${escapeHtml(folder.id)}" class="flex min-w-0 flex-1 items-center gap-3 text-left">
-            <i data-lucide="folder" class="h-4 w-4 shrink-0 text-[#00e5ff]"></i>
+            <i data-lucide="folder" class="h-4 w-4 shrink-0 text-sky-500 dark:text-sky-400"></i>
             <div class="min-w-0">
-              <p class="truncate text-sm font-semibold text-zinc-900 dark:text-white">${escapeHtml(folder.name)}</p>
-              <p class="text-xs text-zinc-500 sm:hidden dark:text-zinc-400 font-mono-tabular">DIR · ${formatShortDate(folder.updatedAt)}</p>
+              <p class="truncate text-sm font-semibold text-slate-900 dark:text-white">${escapeHtml(folder.name)}</p>
+              <p class="text-xs text-slate-500 sm:hidden dark:text-slate-400">Folder · ${formatShortDate(folder.updatedAt)}</p>
             </div>
           </button>
-          <span class="hidden sm:block text-right text-xs font-mono-tabular text-zinc-400">—</span>
-          <span class="hidden sm:block text-right text-xs font-mono-tabular text-zinc-500 dark:text-zinc-400">${formatShortDate(folder.updatedAt)}</span>
+          <span class="hidden sm:block text-right text-xs font-mono-tabular text-slate-400">—</span>
+          <span class="hidden sm:block text-right text-xs font-mono-tabular text-slate-500 dark:text-slate-400">${formatShortDate(folder.updatedAt)}</span>
           <div class="flex items-center justify-end gap-1 shrink-0">
             ${state.confirmItemId === folder.id ? `
-              <button type="button" data-action="delete-folder-confirm" data-id="${escapeHtml(folder.id)}" class="inline-flex h-8 items-center bg-[#ff1e42] px-2.5 text-xs font-bold text-white hover:bg-[#e01435] rm-chamfer-sm">Delete</button>
-              <button type="button" data-action="cancel-confirm-item" class="inline-flex h-8 items-center border border-zinc-300 dark:border-zinc-700 px-2 text-xs text-zinc-600 dark:text-zinc-300 rm-chamfer-sm">Cancel</button>
+              <button type="button" data-action="delete-folder-confirm" data-id="${escapeHtml(folder.id)}" class="inline-flex h-8 items-center rounded-full bg-rose-600 px-3 text-xs font-semibold text-white hover:bg-rose-700">Delete</button>
+              <button type="button" data-action="cancel-confirm-item" class="inline-flex h-8 items-center rounded-full border border-white/60 dark:border-white/15 px-2.5 text-xs text-slate-700 dark:text-slate-300">Cancel</button>
             ` : `
-              <button type="button" data-action="ask-confirm-item" data-id="${escapeHtml(folder.id)}" class="inline-flex h-9 w-9 items-center justify-center text-zinc-400 transition-colors hover:bg-[#ff1e42]/15 hover:text-[#ff1e42] rm-chamfer-sm">
+              <button type="button" data-action="ask-confirm-item" data-id="${escapeHtml(folder.id)}" class="inline-flex h-9 w-9 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-rose-500/15 hover:text-rose-500">
                 <i data-lucide="trash-2" class="h-4 w-4"></i>
               </button>`}
           </div>
@@ -1566,35 +1604,35 @@
         const extLabel = getTypeBadgeLabel(file.mimeType, file.name);
         const selected = state.selectedFileIds.has(file.id);
         return `
-          <li class="flex sm:grid sm:grid-cols-[28px_1fr_110px_130px_136px] items-center justify-between gap-3 px-4 py-2.5 transition-colors ${selected ? 'bg-[#ff1e42]/10' : 'hover:bg-zinc-50 dark:hover:bg-[#101522]'}">
+          <li class="flex sm:grid sm:grid-cols-[28px_1fr_110px_130px_136px] items-center justify-between gap-3 px-4 py-3 transition-colors ${selected ? 'bg-sky-500/10' : 'hover:bg-white/60 dark:hover:bg-white/[0.05]'}">
             <label class="flex h-10 w-7 shrink-0 cursor-pointer items-center justify-start">
-              <input type="checkbox" data-action="toggle-select-file" data-id="${escapeHtml(file.id)}" ${selected ? 'checked' : ''} class="h-4 w-4 cursor-pointer border-zinc-300 text-[#ff1e42] focus:ring-[#ff1e42] dark:border-zinc-600" />
+              <input type="checkbox" data-action="toggle-select-file" data-id="${escapeHtml(file.id)}" ${selected ? 'checked' : ''} class="h-4 w-4 cursor-pointer rounded border-slate-300 text-sky-500 focus:ring-sky-500 dark:border-slate-600" />
             </label>
             <button type="button" data-action="preview-file" data-id="${escapeHtml(file.id)}" class="flex min-w-0 flex-1 items-center gap-3 text-left">
               ${renderFileTypeIcon(file.mimeType, file.name)}
               <div class="min-w-0">
-                <p class="truncate text-sm font-semibold text-zinc-900 dark:text-white">${escapeHtml(file.name)}</p>
-                <p class="truncate text-xs text-zinc-500 font-mono-tabular whitespace-nowrap sm:hidden dark:text-zinc-400">${extLabel} · ${formatBytes(file.size)} · ${formatShortDate(file.updatedAt)}</p>
+                <p class="truncate text-sm font-semibold text-slate-900 dark:text-white">${escapeHtml(file.name)}</p>
+                <p class="truncate text-xs text-slate-500 font-mono-tabular whitespace-nowrap sm:hidden dark:text-slate-400">${extLabel} · ${formatBytes(file.size)} · ${formatShortDate(file.updatedAt)}</p>
               </div>
             </button>
-            <span class="hidden sm:block text-right text-xs font-mono-tabular text-zinc-700 dark:text-zinc-300">${formatBytes(file.size)}</span>
-            <span class="hidden sm:block text-right text-xs font-mono-tabular text-zinc-500 dark:text-zinc-400">${formatShortDate(file.updatedAt)}</span>
+            <span class="hidden sm:block text-right text-xs font-mono-tabular text-slate-700 dark:text-slate-300">${formatBytes(file.size)}</span>
+            <span class="hidden sm:block text-right text-xs font-mono-tabular text-slate-500 dark:text-slate-400">${formatShortDate(file.updatedAt)}</span>
             <div class="flex items-center justify-end gap-0.5 shrink-0">
               <button type="button" data-action="toggle-star" data-id="${escapeHtml(file.id)}"
-                class="inline-flex h-9 w-9 items-center justify-center transition-colors rm-chamfer-sm ${file.starred ? 'text-amber-400 bg-amber-400/10' : 'text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-white'}">
+                class="inline-flex h-9 w-9 items-center justify-center rounded-full transition-colors ${file.starred ? 'text-amber-400 bg-amber-400/15' : 'text-slate-400 hover:bg-white/70 dark:hover:bg-white/10 hover:text-slate-900 dark:hover:text-white'}">
                 <i data-lucide="star" class="h-4 w-4 ${file.starred ? 'fill-current' : ''}"></i>
               </button>
               <button type="button" data-action="download-file" data-id="${escapeHtml(file.id)}"
-                class="inline-flex h-9 w-9 items-center justify-center text-zinc-500 dark:text-zinc-400 transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-[#00e5ff] rm-chamfer-sm">
+                class="inline-flex h-9 w-9 items-center justify-center rounded-full text-slate-500 dark:text-slate-400 transition-colors hover:bg-white/70 dark:hover:bg-white/10 hover:text-slate-900 dark:hover:text-white">
                 <i data-lucide="download" class="h-4 w-4"></i>
               </button>
               ${state.confirmItemId === file.id ? `
                 <div class="flex items-center gap-1 pl-1">
-                  <button type="button" data-action="delete-file-confirm" data-id="${escapeHtml(file.id)}" class="inline-flex h-8 items-center bg-[#ff1e42] px-2.5 text-xs font-bold text-white hover:bg-[#e01435] rm-chamfer-sm">Delete</button>
-                  <button type="button" data-action="cancel-confirm-item" class="inline-flex h-8 items-center border border-zinc-300 dark:border-zinc-700 px-2 text-xs text-zinc-600 dark:text-zinc-300 rm-chamfer-sm">Cancel</button>
+                  <button type="button" data-action="delete-file-confirm" data-id="${escapeHtml(file.id)}" class="inline-flex h-8 items-center rounded-full bg-rose-600 px-3 text-xs font-semibold text-white hover:bg-rose-700">Delete</button>
+                  <button type="button" data-action="cancel-confirm-item" class="inline-flex h-8 items-center rounded-full border border-white/60 dark:border-white/15 px-2.5 text-xs text-slate-700 dark:text-slate-300">Cancel</button>
                 </div>` : `
                 <button type="button" data-action="ask-confirm-item" data-id="${escapeHtml(file.id)}"
-                  class="inline-flex h-9 w-9 items-center justify-center text-zinc-400 transition-colors hover:bg-[#ff1e42]/15 hover:text-[#ff1e42] rm-chamfer-sm">
+                  class="inline-flex h-9 w-9 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-rose-500/15 hover:text-rose-500">
                   <i data-lucide="trash-2" class="h-4 w-4"></i>
                 </button>`}
             </div>
@@ -1604,17 +1642,17 @@
 
       return `
         <div class="${selectedCount > 0 ? 'pb-20' : ''}">
-          <div class="overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0b0e16] rm-chamfer-md">
-            <div class="flex sm:grid sm:grid-cols-[28px_1fr_110px_130px_136px] items-center gap-3 border-b border-zinc-200 dark:border-zinc-800/90 bg-zinc-50/80 dark:bg-[#0d1018] px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 font-mono-tabular">
+          <div class="liquid-glass overflow-hidden rounded-3xl">
+            <div class="flex sm:grid sm:grid-cols-[28px_1fr_110px_130px_136px] items-center gap-3 border-b border-white/60 dark:border-white/10 bg-white/45 dark:bg-white/[0.03] px-4 py-2.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
               <div class="flex w-7 sm:w-auto items-center">
-                ${visibleFiles.length > 0 ? `<input type="checkbox" data-action="toggle-select-all" ${allVisibleSelected ? 'checked' : ''} class="h-4 w-4 cursor-pointer border-zinc-300 text-[#ff1e42] focus:ring-[#ff1e42] dark:border-zinc-600" />` : `<span class="h-4 w-4"></span>`}
+                ${visibleFiles.length > 0 ? `<input type="checkbox" data-action="toggle-select-all" ${allVisibleSelected ? 'checked' : ''} class="h-4 w-4 cursor-pointer rounded border-slate-300 text-sky-500 focus:ring-sky-500 dark:border-slate-600" />` : `<span class="h-4 w-4"></span>`}
               </div>
               <span>Name</span>
               <span class="hidden sm:block text-right">Size</span>
               <span class="hidden sm:block text-right">Modified</span>
-              <span class="hidden sm:block text-right">Controls</span>
+              <span class="hidden sm:block text-right">Actions</span>
             </div>
-            <ul class="divide-y divide-zinc-200 dark:divide-zinc-800/70">
+            <ul class="divide-y divide-white/45 dark:divide-white/[0.07]">
               ${foldersListHtml}
               ${filesListHtml}
             </ul>
@@ -1634,28 +1672,28 @@
 
       let contentBody = '';
       if (state.previewLoading) {
-        contentBody = `<div class="flex h-64 items-center justify-center text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 font-mono-tabular">Decoding payload...</div>`;
+        contentBody = `<div class="flex h-64 items-center justify-center text-sm text-slate-500 dark:text-slate-400">Loading preview...</div>`;
       } else if (state.previewError) {
-        contentBody = `<div class="border border-[#ff1e42]/50 bg-[#ff1e42]/10 p-4 text-sm text-[#ff1e42] rm-chamfer-sm">${escapeHtml(state.previewError)}</div>`;
+        contentBody = `<div class="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-500">${escapeHtml(state.previewError)}</div>`;
       } else if (state.previewText !== null) {
-        contentBody = `<pre class="max-h-[55vh] overflow-auto border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0b0e16] p-4 text-xs sm:text-sm leading-relaxed text-zinc-800 dark:text-zinc-200 font-mono-tabular whitespace-pre-wrap break-words rm-chamfer-sm">${escapeHtml(state.previewText || '(Empty file)')}</pre>`;
+        contentBody = `<pre class="liquid-glass max-h-[55vh] overflow-auto rounded-2xl p-4 text-xs sm:text-sm leading-relaxed text-slate-800 dark:text-slate-200 font-mono-tabular whitespace-pre-wrap break-words">${escapeHtml(state.previewText || '(Empty file)')}</pre>`;
       } else if (group === 'images' && state.previewObjectUrl) {
-        contentBody = `<div class="flex justify-center"><img src="${state.previewObjectUrl}" alt="${escapeHtml(file.name)}" class="max-h-[60vh] border border-zinc-200 dark:border-zinc-800 object-contain rm-chamfer-sm" /></div>`;
+        contentBody = `<div class="flex justify-center"><img src="${state.previewObjectUrl}" alt="${escapeHtml(file.name)}" class="max-h-[60vh] rounded-2xl border border-white/60 dark:border-white/15 object-contain" /></div>`;
       } else if (isPdf && state.previewObjectUrl) {
-        contentBody = `<iframe src="${state.previewObjectUrl}" title="${escapeHtml(file.name)}" class="h-[60vh] w-full border border-zinc-200 dark:border-zinc-800 bg-white rm-chamfer-sm"></iframe>`;
+        contentBody = `<iframe src="${state.previewObjectUrl}" title="${escapeHtml(file.name)}" class="h-[60vh] w-full rounded-2xl border border-white/60 dark:border-white/15 bg-white"></iframe>`;
       } else if (isAudio && state.previewObjectUrl) {
-        contentBody = `<div class="flex h-44 flex-col items-center justify-center gap-4 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0b0e16] p-6 rm-chamfer-sm"><audio controls src="${state.previewObjectUrl}" class="w-full max-w-md"></audio></div>`;
+        contentBody = `<div class="liquid-glass flex h-44 flex-col items-center justify-center gap-4 rounded-2xl p-6"><audio controls src="${state.previewObjectUrl}" class="w-full max-w-md"></audio></div>`;
       } else if (isVideo && state.previewObjectUrl) {
-        contentBody = `<div class="flex justify-center"><video controls src="${state.previewObjectUrl}" class="max-h-[60vh] w-full border border-zinc-200 dark:border-zinc-800 bg-black rm-chamfer-sm"></video></div>`;
+        contentBody = `<div class="flex justify-center"><video controls src="${state.previewObjectUrl}" class="max-h-[60vh] w-full rounded-2xl border border-white/60 dark:border-white/15 bg-black"></video></div>`;
       } else {
         contentBody = `
-          <div class="flex flex-col items-center justify-center border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0b0e16] px-6 py-12 text-center rm-chamfer-md">
-            <div class="flex h-12 w-12 items-center justify-center border border-[#00e5ff]/40 bg-[#00e5ff]/10 text-[#00e5ff] rm-chamfer-sm">
+          <div class="liquid-glass flex flex-col items-center justify-center rounded-2xl px-6 py-12 text-center">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-500/15 text-sky-500 dark:text-sky-400">
               <i data-lucide="file" class="h-6 w-6"></i>
             </div>
-            <p class="mt-3 text-sm font-bold text-zinc-900 dark:text-white">Direct preview unavailable for this format</p>
-            <p class="mt-1 text-xs text-zinc-500 dark:text-zinc-400 font-mono-tabular">${escapeHtml(file.mimeType || 'application/octet-stream')} · ${formatBytes(file.size)}</p>
-            <button type="button" data-action="download-file" data-id="${escapeHtml(file.id)}" class="mt-4 inline-flex items-center gap-2 bg-[#ff1e42] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#e01435] font-mono-tabular rm-chamfer-sm">
+            <p class="mt-3 text-sm font-semibold text-slate-900 dark:text-white">Preview not available for this file type</p>
+            <p class="mt-1 text-xs text-slate-500 dark:text-slate-400 font-mono-tabular">${escapeHtml(file.mimeType || 'application/octet-stream')} · ${formatBytes(file.size)}</p>
+            <button type="button" data-action="download-file" data-id="${escapeHtml(file.id)}" class="mt-4 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-sky-500 to-indigo-600 px-5 py-2 text-xs font-semibold text-white hover:opacity-95">
               <i data-lucide="download" class="h-4 w-4"></i>Download File
             </button>
           </div>`;
@@ -1666,63 +1704,63 @@
       ).join('');
 
       return `
-        <div data-action="close-preview-backdrop" class="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-xs p-3 sm:p-6">
-          <div class="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden border border-[#ff1e42]/45 bg-white dark:bg-[#0b0e16] rm-chamfer-lg">
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 dark:border-zinc-800 px-4 py-3 sm:px-6">
+        <div data-action="close-preview-backdrop" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-md p-3 sm:p-6">
+          <div class="liquid-glass flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-[2rem]">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/60 dark:border-white/10 px-4 py-3 sm:px-6">
               <div class="min-w-0 flex-1">
                 ${state.previewRenaming ? `
                   <form id="preview-rename-form" class="flex items-center gap-2">
                     <input type="text" id="preview-rename-input" value="${escapeHtml(state.previewRenameDraft)}" maxlength="180"
-                      class="h-9 flex-1 border border-[#00e5ff] bg-white dark:bg-[#07080d] px-2.5 text-sm text-zinc-900 dark:text-white focus:outline-none rm-chamfer-sm" />
-                    <button type="submit" class="inline-flex h-9 items-center gap-1 bg-[#ff1e42] px-3 text-xs font-bold text-white hover:bg-[#e01435] rm-chamfer-sm">
+                      class="h-9 flex-1 rounded-full border border-sky-400 bg-white/85 dark:bg-white/10 px-3.5 text-sm text-slate-900 dark:text-white focus:outline-none" />
+                    <button type="submit" class="inline-flex h-9 items-center gap-1 rounded-full bg-sky-500 px-3.5 text-xs font-semibold text-white hover:bg-sky-600">
                       <i data-lucide="check" class="h-3.5 w-3.5"></i>Save
                     </button>
-                    <button type="button" data-action="preview-rename-cancel" class="inline-flex h-9 items-center border border-zinc-300 dark:border-zinc-700 px-2.5 text-xs text-zinc-600 dark:text-zinc-300 rm-chamfer-sm">Cancel</button>
+                    <button type="button" data-action="preview-rename-cancel" class="inline-flex h-9 items-center rounded-full border border-white/60 dark:border-white/15 px-3 text-xs text-slate-700 dark:text-slate-300">Cancel</button>
                   </form>` : `
                   <div>
-                    <h2 class="truncate text-base font-bold text-zinc-900 dark:text-white">${escapeHtml(file.name)}</h2>
-                    <p class="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400 font-mono-tabular">
+                    <h2 class="truncate text-base font-semibold text-slate-900 dark:text-white">${escapeHtml(file.name)}</h2>
+                    <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400 font-mono-tabular">
                       ${getTypeBadgeLabel(file.mimeType, file.name)} · ${formatBytes(file.size)} · ${formatShortDate(file.updatedAt)}
                     </p>
                   </div>`}
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
                 <button type="button" data-action="toggle-star" data-id="${escapeHtml(file.id)}"
-                  class="inline-flex h-9 w-9 items-center justify-center border border-zinc-200 dark:border-zinc-800 transition-colors rm-chamfer-sm ${file.starred ? 'text-amber-400 bg-amber-400/10' : 'text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800'}">
+                  class="liquid-pill inline-flex h-9 w-9 items-center justify-center rounded-full transition-colors ${file.starred ? 'text-amber-400 bg-amber-400/15' : 'text-slate-500 dark:text-slate-400 hover:bg-white/70 dark:hover:bg-white/10'}">
                   <i data-lucide="star" class="h-4 w-4 ${file.starred ? 'fill-current' : ''}"></i>
                 </button>
                 <button type="button" data-action="preview-rename-start"
-                  class="inline-flex h-9 w-9 items-center justify-center border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800 rm-chamfer-sm">
+                  class="liquid-pill inline-flex h-9 w-9 items-center justify-center rounded-full text-slate-600 dark:text-slate-300 transition-colors hover:bg-white/70 dark:hover:bg-white/10">
                   <i data-lucide="pencil" class="h-4 w-4"></i>
                 </button>
                 <button type="button" data-action="download-file" data-id="${escapeHtml(file.id)}"
-                  class="inline-flex h-9 items-center gap-1.5 bg-[#ff1e42] px-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#e01435] font-mono-tabular rm-chamfer-sm">
+                  class="inline-flex h-9 items-center gap-1.5 rounded-full bg-gradient-to-r from-sky-500 to-indigo-600 px-3.5 text-xs font-semibold text-white transition-opacity hover:opacity-95">
                   <i data-lucide="download" class="h-3.5 w-3.5"></i><span class="hidden sm:inline">Download</span>
                 </button>
                 <button type="button" data-action="close-preview"
-                  class="inline-flex h-9 w-9 items-center justify-center border border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400 transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800 rm-chamfer-sm">
+                  class="liquid-pill inline-flex h-9 w-9 items-center justify-center rounded-full text-slate-500 dark:text-slate-400 transition-colors hover:bg-white/70 dark:hover:bg-white/10">
                   <i data-lucide="x" class="h-4 w-4"></i>
                 </button>
               </div>
             </div>
 
-            <div class="flex-1 overflow-auto bg-zinc-100 dark:bg-[#07080d] p-4 sm:p-6">${contentBody}</div>
+            <div class="flex-1 overflow-auto bg-white/40 dark:bg-black/25 p-4 sm:p-6">${contentBody}</div>
 
-            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-200 dark:border-zinc-800 px-4 py-3 sm:px-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-white/60 dark:border-white/10 px-4 py-3 sm:px-6">
               <div class="flex items-center gap-2">
-                <label for="preview-move-folder" class="text-xs font-medium text-zinc-500 dark:text-zinc-400 font-mono-tabular">FOLDER:</label>
-                <select id="preview-move-folder" class="h-9 border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-[#0f131d] px-2.5 text-xs font-medium text-zinc-800 dark:text-zinc-200 focus:border-[#00e5ff] focus:outline-none rm-chamfer-sm">
+                <label for="preview-move-folder" class="text-xs font-medium text-slate-500 dark:text-slate-400">Folder:</label>
+                <select id="preview-move-folder" class="h-9 rounded-full border border-white/70 dark:border-white/15 bg-white/80 dark:bg-white/10 px-3 text-xs font-medium text-slate-800 dark:text-slate-200 focus:border-sky-400 focus:outline-none">
                   <option value="root" ${file.folderId === 'root' ? 'selected' : ''}>All Files (Root)</option>
                   ${folderOptions}
                 </select>
               </div>
               ${state.previewConfirmDelete ? `
                 <div class="flex items-center gap-2">
-                  <span class="text-xs font-bold text-[#ff1e42] font-mono-tabular">PURGE FILE?</span>
-                  <button type="button" data-action="delete-file-confirm" data-id="${escapeHtml(file.id)}" class="bg-[#ff1e42] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#e01435] rm-chamfer-sm">Confirm</button>
-                  <button type="button" data-action="preview-delete-cancel" class="border border-zinc-300 dark:border-zinc-700 px-3 py-1.5 text-xs text-zinc-600 dark:text-zinc-300 rm-chamfer-sm">Cancel</button>
+                  <span class="text-xs font-medium text-rose-500">Delete permanently?</span>
+                  <button type="button" data-action="delete-file-confirm" data-id="${escapeHtml(file.id)}" class="rounded-full bg-rose-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-rose-700">Confirm</button>
+                  <button type="button" data-action="preview-delete-cancel" class="rounded-full border border-white/60 dark:border-white/15 px-3 py-1.5 text-xs text-slate-700 dark:text-slate-300">Cancel</button>
                 </div>` : `
-                <button type="button" data-action="preview-delete-ask" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-[#ff1e42] transition-colors hover:bg-[#ff1e42]/10 font-mono-tabular rm-chamfer-sm">
+                <button type="button" data-action="preview-delete-ask" class="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-rose-500 transition-colors hover:bg-rose-500/15">
                   <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>Delete File
                 </button>`}
             </div>
@@ -1734,27 +1772,27 @@
     function renderNewFolderModal() {
       if (!state.newFolderOpen) return '';
       return `
-        <div data-action="close-new-folder-backdrop" class="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-xs p-4">
-          <div class="w-full max-w-sm border border-[#00e5ff]/45 bg-white dark:bg-[#0b0e16] p-6 rm-chamfer-lg">
+        <div data-action="close-new-folder-backdrop" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-md p-4">
+          <div class="liquid-glass w-full max-w-sm rounded-[2rem] p-6">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2.5">
-                <i data-lucide="folder-plus" class="h-5 w-5 text-[#00e5ff]"></i>
-                <h2 class="text-base font-bold uppercase tracking-wider text-zinc-900 dark:text-white font-display-rm">New Folder</h2>
+                <i data-lucide="folder-plus" class="h-5 w-5 text-sky-500 dark:text-sky-400"></i>
+                <h2 class="text-base font-semibold text-slate-900 dark:text-white">New Folder</h2>
               </div>
-              <button type="button" data-action="close-new-folder" class="inline-flex h-8 w-8 items-center justify-center text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 rm-chamfer-sm">
+              <button type="button" data-action="close-new-folder" class="inline-flex h-8 w-8 items-center justify-center rounded-full text-slate-400 hover:bg-white/70 dark:hover:bg-white/10">
                 <i data-lucide="x" class="h-4 w-4"></i>
               </button>
             </div>
             <form id="new-folder-form" class="mt-4 space-y-4">
               <div>
-                <label for="folder-name-input" class="block text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 font-mono-tabular">Folder name</label>
-                <input id="folder-name-input" type="text" value="${escapeHtml(state.newFolderName)}" maxlength="${BLUEPRINT_LIMITS.FOLDER_NAME_MAX_LENGTH}" placeholder="e.g. Loadout Backups"
-                  class="mt-1.5 h-10 w-full border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-[#07080d] px-3 text-sm text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:border-[#00e5ff] focus:outline-none rm-chamfer-sm" />
-                ${state.newFolderError ? `<p class="mt-1.5 text-xs font-medium text-[#ff1e42]">${escapeHtml(state.newFolderError)}</p>` : ''}
+                <label for="folder-name-input" class="block text-xs font-medium text-slate-600 dark:text-slate-400">Folder name</label>
+                <input id="folder-name-input" type="text" value="${escapeHtml(state.newFolderName)}" maxlength="${BLUEPRINT_LIMITS.FOLDER_NAME_MAX_LENGTH}" placeholder="e.g. Receipts"
+                  class="mt-1.5 h-10 w-full rounded-2xl border border-white/70 dark:border-white/15 bg-white/80 dark:bg-white/10 px-3.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-sky-400 focus:outline-none" />
+                ${state.newFolderError ? `<p class="mt-1.5 text-xs font-medium text-rose-500">${escapeHtml(state.newFolderError)}</p>` : ''}
               </div>
               <div class="flex items-center justify-end gap-2">
-                <button type="button" data-action="close-new-folder" class="border border-zinc-300 dark:border-zinc-700 px-4 py-2 text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 font-mono-tabular rm-chamfer-sm">Cancel</button>
-                <button type="submit" ${state.newFolderBusy ? 'disabled' : ''} class="bg-[#ff1e42] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#e01435] disabled:opacity-50 font-mono-tabular rm-chamfer-sm">
+                <button type="button" data-action="close-new-folder" class="rounded-full border border-white/60 dark:border-white/15 px-4 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-white/10">Cancel</button>
+                <button type="submit" ${state.newFolderBusy ? 'disabled' : ''} class="rounded-full bg-gradient-to-r from-sky-500 to-indigo-600 px-5 py-2 text-xs font-semibold text-white hover:opacity-95 disabled:opacity-50">
                   ${state.newFolderBusy ? 'Creating...' : 'Create'}
                 </button>
               </div>
@@ -1767,49 +1805,49 @@
     function renderSettingsModal() {
       if (!state.settingsOpen) return '';
       return `
-        <div data-action="close-settings-backdrop" class="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-xs p-4">
-          <div class="max-h-[90vh] w-full max-w-md overflow-y-auto border border-[#ff1e42]/45 bg-white dark:bg-[#0b0e16] p-6 rm-chamfer-lg">
+        <div data-action="close-settings-backdrop" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-md p-4">
+          <div class="liquid-glass max-h-[90vh] w-full max-w-md overflow-y-auto rounded-[2rem] p-6">
             <div class="flex items-center justify-between">
-              <h2 class="text-base font-bold uppercase tracking-wider text-zinc-900 dark:text-white font-display-rm">Vault Settings</h2>
-              <button type="button" data-action="close-settings" class="inline-flex h-8 w-8 items-center justify-center text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 rm-chamfer-sm">
+              <h2 class="text-base font-semibold text-slate-900 dark:text-white">Vault Settings</h2>
+              <button type="button" data-action="close-settings" class="inline-flex h-8 w-8 items-center justify-center rounded-full text-slate-400 hover:bg-white/70 dark:hover:bg-white/10">
                 <i data-lucide="x" class="h-4 w-4"></i>
               </button>
             </div>
-            <section class="mt-5 border border-[#00e5ff]/30 bg-[#00e5ff]/5 p-4 rm-chamfer-sm">
-              <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0088a8] dark:text-[#00e5ff] font-mono-tabular">
+            <section class="mt-5 rounded-2xl border border-white/60 dark:border-white/10 bg-white/55 dark:bg-white/[0.04] p-4">
+              <div class="flex items-center gap-2 text-xs font-semibold text-sky-600 dark:text-sky-400">
                 <i data-lucide="cloud" class="h-4 w-4"></i>
                 <span>Private Live Cloud Vault</span>
               </div>
-              <p class="mt-2 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+              <p class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
                 Files sync live in real time inside your private vault and unlock across devices with your passcode.
               </p>
             </section>
             <form id="settings-pin-form" class="mt-6 space-y-3.5">
-              <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-900 dark:text-white font-mono-tabular">
-                <i data-lucide="key-round" class="h-4 w-4 text-[#ff1e42]"></i>
-                <span>Update Passcode</span>
+              <div class="flex items-center gap-2 text-xs font-semibold text-slate-900 dark:text-white">
+                <i data-lucide="key-round" class="h-4 w-4 text-sky-500 dark:text-sky-400"></i>
+                <span>Change Passcode</span>
               </div>
               <div>
-                <label for="current-passcode" class="block text-xs font-medium text-zinc-600 dark:text-zinc-400">Current passcode</label>
+                <label for="current-passcode" class="block text-xs font-medium text-slate-600 dark:text-slate-400">Current passcode</label>
                 <input id="current-passcode" type="password" inputmode="numeric" maxlength="8" value="${escapeHtml(state.settingsCurrentPin)}"
-                  class="mt-1 h-10 w-full border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-[#07080d] px-3 text-sm font-mono-tabular text-zinc-900 dark:text-white focus:border-[#00e5ff] focus:outline-none rm-chamfer-sm" />
+                  class="mt-1 h-10 w-full rounded-2xl border border-white/70 dark:border-white/15 bg-white/80 dark:bg-white/10 px-3.5 text-sm font-mono-tabular text-slate-900 dark:text-white focus:border-sky-400 focus:outline-none" />
               </div>
               <div class="grid grid-cols-2 gap-3">
                 <div>
-                  <label for="new-passcode" class="block text-xs font-medium text-zinc-600 dark:text-zinc-400">New (4–8 digits)</label>
+                  <label for="new-passcode" class="block text-xs font-medium text-slate-600 dark:text-slate-400">New (4–8 digits)</label>
                   <input id="new-passcode" type="password" inputmode="numeric" maxlength="8" value="${escapeHtml(state.settingsNewPin)}"
-                    class="mt-1 h-10 w-full border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-[#07080d] px-3 text-sm font-mono-tabular text-zinc-900 dark:text-white focus:border-[#00e5ff] focus:outline-none rm-chamfer-sm" />
+                    class="mt-1 h-10 w-full rounded-2xl border border-white/70 dark:border-white/15 bg-white/80 dark:bg-white/10 px-3.5 text-sm font-mono-tabular text-slate-900 dark:text-white focus:border-sky-400 focus:outline-none" />
                 </div>
                 <div>
-                  <label for="confirm-passcode" class="block text-xs font-medium text-zinc-600 dark:text-zinc-400">Confirm new</label>
+                  <label for="confirm-passcode" class="block text-xs font-medium text-slate-600 dark:text-slate-400">Confirm new</label>
                   <input id="confirm-passcode" type="password" inputmode="numeric" maxlength="8" value="${escapeHtml(state.settingsConfirmPin)}"
-                    class="mt-1 h-10 w-full border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-[#07080d] px-3 text-sm font-mono-tabular text-zinc-900 dark:text-white focus:border-[#00e5ff] focus:outline-none rm-chamfer-sm" />
+                    class="mt-1 h-10 w-full rounded-2xl border border-white/70 dark:border-white/15 bg-white/80 dark:bg-white/10 px-3.5 text-sm font-mono-tabular text-slate-900 dark:text-white focus:border-sky-400 focus:outline-none" />
                 </div>
               </div>
-              ${state.settingsError ? `<p class="text-xs font-medium text-[#ff1e42]">${escapeHtml(state.settingsError)}</p>` : ''}
+              ${state.settingsError ? `<p class="text-xs font-medium text-rose-500">${escapeHtml(state.settingsError)}</p>` : ''}
               ${state.settingsSuccess ? `<p class="text-xs font-medium text-emerald-500">${escapeHtml(state.settingsSuccess)}</p>` : ''}
               <div class="flex justify-end pt-1">
-                <button type="submit" ${state.settingsBusy ? 'disabled' : ''} class="bg-[#ff1e42] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#e01435] disabled:opacity-50 font-mono-tabular rm-chamfer-sm">
+                <button type="submit" ${state.settingsBusy ? 'disabled' : ''} class="rounded-full bg-gradient-to-r from-sky-500 to-indigo-600 px-5 py-2 text-xs font-semibold text-white hover:opacity-95 disabled:opacity-50">
                   ${state.settingsBusy ? 'Saving...' : 'Update Passcode'}
                 </button>
               </div>
@@ -1823,7 +1861,9 @@
       const storage = calculateStorageSummary(state.files);
       const breadcrumbs = buildBreadcrumbs(state.folders, state.currentFolderId);
       const sortValue = `${state.sortField}:${state.sortDirection}`;
-      const usagePercent = storage.capacityBytes > 0 ? Math.min(100, (storage.totalBytes / storage.capacityBytes) * 100) : 0;
+      const rawUsagePercent = storage.capacityBytes > 0 ? (storage.totalBytes / storage.capacityBytes) * 100 : 0;
+      const usagePercentLabel = rawUsagePercent === 0 ? '0%' : rawUsagePercent < 0.1 ? '<0.1%' : `${rawUsagePercent.toFixed(1)}%`;
+      const usagePercent = Math.min(100, rawUsagePercent);
 
       const navItems = [
         { id: 'all', label: 'All Files', icon: 'folder-open', count: storage.fileCount },
@@ -1847,23 +1887,23 @@
         const isLast = index === breadcrumbs.length - 1;
         return `
           <div class="flex min-w-0 items-center gap-1">
-            ${index > 0 ? `<i data-lucide="chevron-right" class="h-3.5 w-3.5 shrink-0 text-[#ff1e42]"></i>` : ''}
+            ${index > 0 ? `<i data-lucide="chevron-right" class="h-3.5 w-3.5 shrink-0 text-slate-400"></i>` : ''}
             <button type="button" data-action="navigate-folder" data-id="${escapeHtml(crumb.id)}"
-              class="truncate px-2 py-1 text-xs font-bold uppercase tracking-wider transition-colors whitespace-nowrap font-mono-tabular rm-chamfer-sm ${isLast ? 'bg-[#ff1e42]/15 text-[#ff1e42] border border-[#ff1e42]/40' : 'text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-white'}">
+              class="truncate rounded-full px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap ${isLast ? 'bg-sky-500/15 font-semibold text-sky-700 dark:text-sky-300' : 'text-slate-600 dark:text-slate-400 hover:bg-white/70 dark:hover:bg-white/10 hover:text-slate-900 dark:hover:text-white'}">
               ${escapeHtml(crumb.name)}
             </button>
           </div>`;
       }).join('');
 
       const mobileBreadcrumbsHtml = breadcrumbs.length > 1 ? `
-        <nav aria-label="Mobile folder breadcrumbs" class="flex items-center gap-1 overflow-x-auto text-xs font-mono-tabular">
+        <nav aria-label="Mobile folder breadcrumbs" class="flex items-center gap-1 overflow-x-auto text-xs">
           ${breadcrumbs.map((crumb, index) => {
             const isLast = index === breadcrumbs.length - 1;
             return `
               <div class="flex items-center gap-1 shrink-0">
-                ${index > 0 ? `<i data-lucide="chevron-right" class="h-3 w-3 text-[#ff1e42]"></i>` : ''}
+                ${index > 0 ? `<i data-lucide="chevron-right" class="h-3 w-3 text-slate-400"></i>` : ''}
                 <button type="button" data-action="navigate-folder" data-id="${escapeHtml(crumb.id)}"
-                  class="px-1.5 py-0.5 whitespace-nowrap ${isLast ? 'font-bold text-[#ff1e42]' : 'text-zinc-500 dark:text-zinc-400'}">
+                  class="rounded-full px-2 py-0.5 whitespace-nowrap ${isLast ? 'font-semibold text-sky-600 dark:text-sky-400' : 'text-slate-500 dark:text-slate-400'}">
                   ${escapeHtml(crumb.name)}
                 </button>
               </div>`;
@@ -1871,24 +1911,22 @@
         </nav>` : '';
 
       return `
-        <div id="workspace-root" class="flex min-h-screen text-zinc-900 dark:text-zinc-100">
+        <div id="workspace-root" class="flex min-h-screen text-slate-900 dark:text-slate-100">
           <input id="file-upload-input" type="file" multiple class="hidden" />
 
-          <!-- REDMAGIC Sidebar -->
-          <aside class="hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col lg:border-r lg:border-zinc-200 dark:lg:border-zinc-800/90 lg:bg-white/95 dark:lg:bg-[#0b0e16]/95">
-            <div class="flex h-16 items-center justify-between border-b border-zinc-200 dark:border-zinc-800/90 px-5">
-              <div class="flex items-center gap-2">
-                <span class="h-3 w-1.5 bg-[#ff1e42]"></span>
-                <span class="text-lg font-bold uppercase tracking-wider text-zinc-900 dark:text-white font-display-rm whitespace-nowrap">RonzFile</span>
+          <aside class="hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col lg:border-r lg:border-white/70 dark:lg:border-white/10 lg:bg-white/65 dark:lg:bg-slate-950/45 lg:backdrop-blur-2xl">
+            <div class="flex h-16 items-center gap-2.5 border-b border-white/60 dark:border-white/10 px-5">
+              <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 text-white shadow-sm">
+                <i data-lucide="shield-check" class="h-4 w-4"></i>
               </div>
-              <span class="text-[10px] font-bold uppercase tracking-widest text-[#0088a8] dark:text-[#00e5ff] font-mono-tabular">OS</span>
+              <span class="text-lg font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap">RonzFile</span>
             </div>
 
             <div class="p-4 space-y-2">
-              <button type="button" data-action="trigger-upload" class="flex w-full items-center justify-center gap-2 bg-[#ff1e42] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-all hover:bg-[#e01435] whitespace-nowrap font-mono-tabular rm-chamfer-sm rm-glow-crimson">
+              <button type="button" data-action="trigger-upload" class="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-sky-500 to-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-sky-500/25 transition-opacity hover:opacity-95 whitespace-nowrap">
                 <i data-lucide="upload" class="h-4 w-4"></i>Upload File
               </button>
-              <button type="button" data-action="open-new-folder" class="flex w-full items-center justify-center gap-2 border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-[#0f131d] px-4 py-2 text-xs font-bold uppercase tracking-wider text-zinc-800 dark:text-zinc-200 transition-colors hover:border-[#00e5ff] hover:text-[#0088a8] dark:hover:text-[#00e5ff] whitespace-nowrap font-mono-tabular rm-chamfer-sm">
+              <button type="button" data-action="open-new-folder" class="liquid-pill flex w-full items-center justify-center gap-2 rounded-full border border-white/80 dark:border-white/15 bg-white/80 dark:bg-white/10 px-4 py-2 text-xs font-semibold text-slate-800 dark:text-slate-200 transition-colors hover:bg-white dark:hover:bg-white/15 whitespace-nowrap">
                 <i data-lucide="folder-plus" class="h-4 w-4"></i>New Folder
               </button>
             </div>
@@ -1898,74 +1936,75 @@
                 const active = state.activeCategory === item.id;
                 return `
                   <button type="button" data-action="select-category" data-category="${item.id}"
-                    class="flex w-full items-center justify-between px-3 py-2 text-xs font-bold uppercase tracking-wider transition-colors whitespace-nowrap font-mono-tabular rm-chamfer-sm ${active ? 'bg-[#ff1e42]/15 text-[#ff1e42] border-l-2 border-[#ff1e42]' : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-[#101522] hover:text-zinc-900 dark:hover:text-white'}">
+                    class="flex w-full items-center justify-between rounded-full px-3.5 py-2 text-xs font-semibold transition-all whitespace-nowrap ${active ? 'bg-white dark:bg-white/15 text-sky-600 dark:text-sky-300 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:bg-white/65 dark:hover:bg-white/[0.07] hover:text-slate-900 dark:hover:text-white'}">
                     <span class="flex items-center gap-2.5">
                       <i data-lucide="${item.icon}" class="h-4 w-4 shrink-0"></i><span>${item.label}</span>
                     </span>
-                    ${item.count !== null ? `<span class="text-[11px] font-mono-tabular opacity-80">${item.count}</span>` : ''}
+                    ${item.count !== null ? `<span class="text-[11px] font-mono-tabular opacity-75">${item.count}</span>` : ''}
                   </button>`;
               }).join('')}
             </nav>
 
-            <div class="border-t border-zinc-200 dark:border-zinc-800/90 p-4 space-y-3">
+            <div class="border-t border-white/60 dark:border-white/10 p-4 space-y-3">
               <div>
-                <div class="flex items-center justify-between text-[11px] font-mono-tabular text-zinc-500 dark:text-zinc-400">
-                  <span class="uppercase">Vault Pool</span>
-                  <span class="font-semibold text-zinc-900 dark:text-white">${formatBytes(storage.totalBytes)} / ${formatBytes(storage.capacityBytes)}</span>
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-medium text-slate-600 dark:text-slate-400">Storage (${usagePercentLabel})</span>
+                  <span class="font-mono-tabular font-semibold text-slate-900 dark:text-white">${formatBytes(storage.totalBytes)} / ${formatBytes(storage.capacityBytes)}</span>
                 </div>
-                <div class="mt-1.5 h-1.5 w-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
-                  <div class="h-full bg-gradient-to-r from-[#ff1e42] to-[#00e5ff]" style="width: ${Math.max(usagePercent, storage.totalBytes > 0 ? 2 : 0)}%"></div>
+                <div class="mt-2 h-1.5 w-full rounded-full bg-slate-200/80 dark:bg-white/10 overflow-hidden">
+                  <div class="h-full rounded-full bg-gradient-to-r from-sky-400 to-indigo-500" style="width: ${Math.max(usagePercent, storage.totalBytes > 0 ? 2 : 0)}%"></div>
                 </div>
-                <p class="mt-1.5 text-[11px] text-zinc-500 dark:text-zinc-400 font-mono-tabular">${storage.fileCount} ${storage.fileCount === 1 ? 'file' : 'files'} active</p>
+                <p class="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400 font-mono-tabular">${storage.fileCount} ${storage.fileCount === 1 ? 'file' : 'files'} stored</p>
               </div>
-              <div class="border border-[#00e5ff]/25 bg-[#00e5ff]/5 p-3 rm-chamfer-sm">
-                <div class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[#0088a8] dark:text-[#00e5ff] font-mono-tabular">
-                  <span class="h-1.5 w-1.5 rounded-full bg-[#00e5ff]"></span><span>Live Cloud Sync</span>
+              <div class="rounded-2xl border border-white/70 dark:border-white/10 bg-white/60 dark:bg-white/[0.04] p-3">
+                <div class="flex items-center gap-2 text-xs font-semibold text-sky-600 dark:text-sky-400">
+                  <i data-lucide="cloud" class="h-3.5 w-3.5"></i><span>Live Cloud Sync</span>
                 </div>
-                <p class="mt-1 text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">Real-time multi-device vault access protected by passcode.</p>
+                <p class="mt-1 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">Synced across devices and protected by your passcode.</p>
               </div>
             </div>
           </aside>
 
-          <!-- Main Column -->
           <div class="flex min-w-0 flex-1 flex-col">
-            <div class="border-b border-zinc-200 dark:border-zinc-800/90 bg-white/95 dark:bg-[#0b0e16]/95 backdrop-blur-xs">
+            <div class="border-b border-white/70 dark:border-white/10 bg-white/70 dark:bg-slate-950/50 backdrop-blur-2xl">
               <header class="flex h-14 sm:h-16 items-center justify-between gap-3 px-4 sm:px-6">
                 <div class="flex min-w-0 items-center gap-2">
-                  <div class="flex items-center gap-1.5 lg:hidden">
-                    <span class="h-2.5 w-1 bg-[#ff1e42]"></span>
-                    <span class="text-base font-bold uppercase tracking-wider text-zinc-900 dark:text-white font-display-rm whitespace-nowrap">RonzFile</span>
+                  <div class="flex items-center gap-2 lg:hidden">
+                    <div class="flex h-7 w-7 items-center justify-center rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 text-white">
+                      <i data-lucide="shield-check" class="h-3.5 w-3.5"></i>
+                    </div>
+                    <span class="text-base font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap">RonzFile</span>
                   </div>
                   <nav aria-label="Folder breadcrumbs" class="hidden lg:flex min-w-0 items-center gap-1 text-sm">${desktopBreadcrumbsHtml}</nav>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <button type="button" data-action="toggle-theme" aria-label="Toggle theme"
-                    class="inline-flex h-10 w-10 items-center justify-center border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#0f131d] text-zinc-700 dark:text-zinc-300 transition-colors hover:border-[#00e5ff] hover:text-[#00e5ff] rm-chamfer-sm">
+                    class="liquid-pill inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/80 dark:border-white/12 bg-white/80 dark:bg-white/10 text-slate-700 dark:text-slate-200 transition-colors hover:bg-white dark:hover:bg-white/15">
                     <i data-lucide="${state.darkMode ? 'sun' : 'moon'}" class="h-4 w-4"></i>
                   </button>
                   <button type="button" data-action="open-settings" aria-label="Vault settings"
-                    class="inline-flex h-10 w-10 items-center justify-center border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#0f131d] text-zinc-700 dark:text-zinc-300 transition-colors hover:border-[#00e5ff] hover:text-[#00e5ff] rm-chamfer-sm">
+                    class="liquid-pill inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/80 dark:border-white/12 bg-white/80 dark:bg-white/10 text-slate-700 dark:text-slate-200 transition-colors hover:bg-white dark:hover:bg-white/15">
                     <i data-lucide="settings" class="h-4 w-4"></i>
                   </button>
                   <button type="button" data-action="lock-vault"
-                    class="inline-flex h-10 items-center gap-1.5 border border-[#ff1e42]/50 bg-[#ff1e42]/10 px-3 text-xs font-bold uppercase tracking-wider text-[#ff1e42] transition-colors hover:bg-[#ff1e42] hover:text-white whitespace-nowrap shrink-0 font-mono-tabular rm-chamfer-sm">
+                    class="liquid-pill inline-flex h-10 items-center gap-1.5 rounded-full border border-white/80 dark:border-white/12 bg-white/80 dark:bg-white/10 px-3.5 text-xs font-semibold text-slate-800 dark:text-slate-200 transition-colors hover:bg-rose-500 hover:text-white whitespace-nowrap shrink-0">
                     <i data-lucide="lock" class="h-3.5 w-3.5"></i><span>Lock</span>
                   </button>
                 </div>
               </header>
 
-              <div class="flex flex-wrap items-center justify-between gap-2.5 border-t border-zinc-200 dark:border-zinc-800/70 px-4 py-2.5 sm:px-6">
+              <div class="flex flex-wrap items-center justify-between gap-2.5 border-t border-white/50 dark:border-white/[0.07] px-4 py-2.5 sm:px-6">
                 <div class="relative flex-1 min-w-[180px] max-w-md">
-                  <i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400"></i>
-                  <input id="search-input" type="search" value="${escapeHtml(state.searchQuery)}" placeholder="Search vault... ( / )"
-                    class="h-10 w-full border border-zinc-300 dark:border-zinc-800 bg-zinc-50 dark:bg-[#07080d] pl-9 pr-8 text-sm text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:border-[#00e5ff] focus:outline-none rm-chamfer-sm" />
-                  ${state.searchQuery ? `<button type="button" data-action="clear-search" class="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-zinc-400 hover:text-zinc-700 dark:hover:text-white"><i data-lucide="x" class="h-3.5 w-3.5"></i></button>` : ''}
+                  <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
+                  <input id="search-input" type="search" value="${escapeHtml(state.searchQuery)}" placeholder="Search files and folders... (press /)"
+                    class="h-10 w-full rounded-full border border-white/80 dark:border-white/12 bg-white/80 dark:bg-white/[0.07] pl-9 pr-8 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-sky-400 focus:outline-none" />
+                  ${state.searchQuery ? `<button type="button" data-action="clear-search" class="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-slate-400 hover:text-slate-700 dark:hover:text-white"><i data-lucide="x" class="h-3.5 w-3.5"></i></button>` : ''}
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <div class="relative flex items-center">
-                    <i data-lucide="arrow-down-a-z" class="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-zinc-400"></i>
+                    <i data-lucide="arrow-down-a-z" class="pointer-events-none absolute left-3 h-3.5 w-3.5 text-slate-400"></i>
                     <select id="sort-select" aria-label="Sort files"
-                      class="h-10 border border-zinc-300 dark:border-zinc-800 bg-zinc-50 dark:bg-[#0f131d] pl-8 pr-7 text-xs font-semibold text-zinc-800 dark:text-zinc-200 focus:border-[#00e5ff] focus:outline-none rm-chamfer-sm">
+                      class="h-10 rounded-full border border-white/80 dark:border-white/12 bg-white/80 dark:bg-white/[0.07] pl-8 pr-7 text-xs font-medium text-slate-800 dark:text-slate-200 focus:border-sky-400 focus:outline-none">
                       <option value="updatedAt:desc" ${sortValue === 'updatedAt:desc' ? 'selected' : ''}>Newest first</option>
                       <option value="updatedAt:asc" ${sortValue === 'updatedAt:asc' ? 'selected' : ''}>Oldest first</option>
                       <option value="name:asc" ${sortValue === 'name:asc' ? 'selected' : ''}>Name (A–Z)</option>
@@ -1974,33 +2013,33 @@
                       <option value="size:asc" ${sortValue === 'size:asc' ? 'selected' : ''}>Smallest first</option>
                     </select>
                   </div>
-                  <div class="flex items-center border border-zinc-300 dark:border-zinc-800 bg-zinc-100 dark:bg-[#07080d] p-0.5 rm-chamfer-sm">
+                  <div class="flex items-center rounded-full border border-white/80 dark:border-white/12 bg-white/70 dark:bg-white/[0.05] p-0.5">
                     <button type="button" data-action="set-view" data-mode="list" aria-label="List view"
-                      class="inline-flex h-8 w-8 items-center justify-center transition-colors rm-chamfer-sm ${state.viewMode === 'list' ? 'bg-[#ff1e42] text-white' : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'}">
+                      class="inline-flex h-8 w-8 items-center justify-center rounded-full transition-colors ${state.viewMode === 'list' ? 'bg-sky-500 text-white shadow-xs' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}">
                       <i data-lucide="list" class="h-4 w-4"></i>
                     </button>
                     <button type="button" data-action="set-view" data-mode="grid" aria-label="Grid view"
-                      class="inline-flex h-8 w-8 items-center justify-center transition-colors rm-chamfer-sm ${state.viewMode === 'grid' ? 'bg-[#ff1e42] text-white' : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'}">
+                      class="inline-flex h-8 w-8 items-center justify-center rounded-full transition-colors ${state.viewMode === 'grid' ? 'bg-sky-500 text-white shadow-xs' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}">
                       <i data-lucide="layout-grid" class="h-4 w-4"></i>
                     </button>
                   </div>
                 </div>
               </div>
 
-              <div class="flex flex-col gap-2 border-t border-zinc-200 dark:border-zinc-800/70 px-4 py-2.5 lg:hidden">
+              <div class="flex flex-col gap-2 border-t border-white/50 dark:border-white/[0.07] px-4 py-2.5 lg:hidden">
                 ${mobileBreadcrumbsHtml}
                 <div class="flex items-center gap-2">
-                  <button type="button" data-action="trigger-upload" class="flex flex-1 h-11 items-center justify-center gap-2 bg-[#ff1e42] px-4 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#e01435] whitespace-nowrap font-mono-tabular rm-chamfer-sm">
+                  <button type="button" data-action="trigger-upload" class="flex flex-1 h-11 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-sky-500 to-indigo-600 px-4 text-sm font-semibold text-white shadow-md shadow-sky-500/20 hover:opacity-95 whitespace-nowrap">
                     <i data-lucide="upload" class="h-4 w-4"></i>Upload File
                   </button>
-                  <button type="button" data-action="open-new-folder" class="flex h-11 items-center justify-center gap-1.5 border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-[#0f131d] px-3.5 text-xs font-bold uppercase tracking-wider text-zinc-800 dark:text-zinc-200 transition-colors hover:border-[#00e5ff] whitespace-nowrap font-mono-tabular rm-chamfer-sm">
+                  <button type="button" data-action="open-new-folder" class="liquid-pill flex h-11 items-center justify-center gap-1.5 rounded-full border border-white/80 dark:border-white/12 bg-white/80 dark:bg-white/10 px-4 text-xs font-semibold text-slate-800 dark:text-slate-200 hover:bg-white dark:hover:bg-white/15 whitespace-nowrap">
                     <i data-lucide="folder-plus" class="h-4 w-4"></i>Folder
                   </button>
                 </div>
                 <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
                   ${mobileCats.map((cat) => `
                     <button type="button" data-action="select-category" data-category="${cat.id}"
-                      class="px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors whitespace-nowrap shrink-0 font-mono-tabular rm-chamfer-sm ${state.activeCategory === cat.id ? 'bg-[#ff1e42] text-white' : 'bg-zinc-100 dark:bg-[#0f131d] text-zinc-600 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800'}">
+                      class="rounded-full px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${state.activeCategory === cat.id ? 'bg-sky-500 text-white shadow-xs' : 'bg-white/75 dark:bg-white/[0.07] text-slate-600 dark:text-slate-300 border border-white/70 dark:border-white/10'}">
                       ${cat.label}
                     </button>
                   `).join('')}
@@ -2011,7 +2050,7 @@
             <main class="relative flex-1 p-4 sm:p-6">
               <div class="w-full space-y-4">
                 ${state.uploadingCount > 0 ? `
-                  <div class="flex items-center gap-2 border border-[#00e5ff]/50 bg-[#00e5ff]/10 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-[#0088a8] dark:text-[#00e5ff] font-mono-tabular rm-chamfer-sm">
+                  <div class="liquid-glass flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-semibold text-sky-700 dark:text-sky-300">
                     <i data-lucide="upload" class="h-4 w-4 animate-bounce"></i>
                     <span>Uploading ${state.uploadingCount} ${state.uploadingCount === 1 ? 'file' : 'files'}...</span>
                   </div>` : ''}
@@ -2020,10 +2059,10 @@
               </div>
 
               ${state.dragActive ? `
-                <div class="pointer-events-none fixed inset-0 z-40 flex items-center justify-center bg-black/50 backdrop-blur-xs">
-                  <div class="border-2 border-dashed border-[#ff1e42] bg-white dark:bg-[#0b0e16] px-8 py-6 text-center rm-chamfer-lg rm-glow-crimson">
-                    <i data-lucide="upload" class="mx-auto h-7 w-7 text-[#ff1e42]"></i>
-                    <p class="mt-2 text-sm font-bold uppercase tracking-wider text-zinc-900 dark:text-white font-display-rm">Drop files to sync into RonzFile</p>
+                <div class="pointer-events-none fixed inset-0 z-40 flex items-center justify-center bg-black/40 backdrop-blur-sm">
+                  <div class="liquid-glass rounded-[2rem] border-2 border-dashed border-sky-400 px-8 py-6 text-center">
+                    <i data-lucide="upload" class="mx-auto h-7 w-7 text-sky-500 dark:text-sky-400"></i>
+                    <p class="mt-2 text-sm font-semibold text-slate-900 dark:text-white">Drop files to upload to RonzFile</p>
                   </div>
                 </div>` : ''}
             </main>
@@ -2035,7 +2074,7 @@
 
           ${state.toast ? `
             <div role="status" aria-live="polite"
-              class="fixed right-4 z-50 border px-4 py-2.5 text-xs font-bold uppercase tracking-wider font-mono-tabular rm-chamfer-sm ${state.selectedFileIds.size > 0 ? 'bottom-24' : 'bottom-4'} ${state.toast.kind === 'error' ? 'border-[#ff1e42] bg-[#ff1e42]/15 text-[#ff1e42]' : 'border-[#00e5ff]/50 bg-white dark:bg-[#0d1018] text-zinc-900 dark:text-white rm-glow-cyan'}">
+              class="liquid-glass fixed right-4 z-50 rounded-full px-4 py-2.5 text-xs font-semibold shadow-xl ${state.selectedFileIds.size > 0 ? 'bottom-24' : 'bottom-4'} ${state.toast.kind === 'error' ? 'border-rose-400/60 text-rose-500' : 'text-slate-900 dark:text-white'}">
               ${escapeHtml(state.toast.text)}
             </div>` : ''}
         </div>
@@ -2044,12 +2083,13 @@
 
     function render() {
       const root = document.getElementById('app');
+      if (!root) return;
       const activeId = document.activeElement?.id;
       const selStart = document.activeElement?.selectionStart;
       const selEnd = document.activeElement?.selectionEnd;
 
       root.innerHTML = state.unlocked ? renderWorkspace() : renderLockScreen();
-      lucide.createIcons();
+      safeRenderIcons();
 
       if (activeId) {
         const el = document.getElementById(activeId);
@@ -2062,7 +2102,6 @@
       }
     }
 
-    // ==================== EVENT DELEGATION ====================
     document.addEventListener('click', async (e) => {
       const target = e.target.closest('[data-action]');
       if (!target) return;
@@ -2388,7 +2427,6 @@
       }
     });
 
-    // Global Keyboard Shortcuts
     window.addEventListener('keydown', (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
 
@@ -2433,7 +2471,6 @@
       }
     });
 
-    // Drag & Drop Upload
     window.addEventListener('dragover', (e) => {
       if (!state.unlocked) return;
       e.preventDefault();
@@ -2460,7 +2497,6 @@
       }
     });
 
-    // ==================== BOOTSTRAP ====================
     (async function init() {
       render();
       const fallbackHash = await hashPasscode(DEFAULT_PASSCODE);
