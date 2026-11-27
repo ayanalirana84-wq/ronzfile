@@ -1,0 +1,189 @@
+{
+  "entities": {
+    "VaultConfig": {
+      "title": "VaultConfig",
+      "description": "RonzFile passcode-protected vault configuration.",
+      "type": "object",
+      "properties": {
+        "vaultId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Identifier of the RonzFile vault."
+        },
+        "passcodeHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "SHA-256 hex digest of the vault passcode."
+        },
+        "passcodeLength": {
+          "type": "integer",
+          "description": "Digit length of the active vault passcode (4-8)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when initialized."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": ["vaultId", "passcodeHash", "createdAt", "updatedAt"]
+    },
+    "Folder": {
+      "title": "Folder",
+      "description": "A folder organizing files inside RonzFile.",
+      "type": "object",
+      "properties": {
+        "vaultId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent vault identifier."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Folder name."
+        },
+        "parentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent folder ID or 'root'."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": ["vaultId", "name", "parentId", "createdAt", "updatedAt"]
+    },
+    "FileMeta": {
+      "title": "FileMeta",
+      "description": "Metadata for an uploaded file in RonzFile.",
+      "type": "object",
+      "properties": {
+        "vaultId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent vault identifier."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180,
+          "description": "Original or renamed file name."
+        },
+        "mimeType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "MIME type of the file."
+        },
+        "size": {
+          "type": "integer",
+          "description": "File size in bytes (max 5242880)."
+        },
+        "folderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Containing folder ID or 'root'."
+        },
+        "starred": {
+          "type": "boolean",
+          "description": "Whether the file is starred."
+        },
+        "chunkCount": {
+          "type": "integer",
+          "description": "Number of base64 chunks stored under the chunks subcollection (1-12)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when uploaded."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last modified."
+        }
+      },
+      "required": ["vaultId", "name", "mimeType", "size", "folderId", "starred", "chunkCount", "createdAt", "updatedAt"]
+    },
+    "FileChunk": {
+      "title": "FileChunk",
+      "description": "Base64-encoded binary slice of an uploaded file.",
+      "type": "object",
+      "properties": {
+        "vaultId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent vault identifier."
+        },
+        "fileId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent file document ID."
+        },
+        "index": {
+          "type": "integer",
+          "description": "Zero-based chunk sequence index (0-11)."
+        },
+        "data": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 750000,
+          "description": "Base64-encoded slice of file bytes."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when written."
+        }
+      },
+      "required": ["vaultId", "fileId", "index", "data", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/vaults/{vaultId}": {
+      "schema": { "$ref": "#/entities/VaultConfig" },
+      "description": "Passcode-protected vault configuration."
+    },
+    "/vaults/{vaultId}/folders/{folderId}": {
+      "schema": { "$ref": "#/entities/Folder" },
+      "description": "Folders belonging to the RonzFile vault."
+    },
+    "/vaults/{vaultId}/files/{fileId}": {
+      "schema": { "$ref": "#/entities/FileMeta" },
+      "description": "File metadata entries belonging to the RonzFile vault."
+    },
+    "/vaults/{vaultId}/files/{fileId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/FileChunk" },
+      "description": "Binary base64 chunks belonging to a file in the RonzFile vault."
+    }
+  }
+}

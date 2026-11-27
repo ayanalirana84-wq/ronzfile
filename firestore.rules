@@ -1,0 +1,178 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isPrimaryVault(vaultId) {
+      return isValidId(vaultId) && vaultId == 'ronzfile_primary';
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidPasscodeHash(hash) {
+      return hash is string && hash.size() == 64 && hash.matches('^[a-f0-9]{64}$');
+    }
+
+    function isValidVaultConfig(data, vaultId) {
+      return data.keys().hasAll(['vaultId', 'passcodeHash', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['vaultId', 'passcodeHash', 'passcodeLength', 'createdAt', 'updatedAt'])
+        && data.vaultId is string
+        && isPrimaryVault(data.vaultId)
+        && data.vaultId == vaultId
+        && isValidPasscodeHash(data.passcodeHash)
+        && (!('passcodeLength' in data) || (data.passcodeLength is int && data.passcodeLength >= 4 && data.passcodeLength <= 8))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidFolder(data, vaultId) {
+      return data.keys().hasAll(['vaultId', 'name', 'parentId', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['vaultId', 'name', 'parentId', 'createdAt', 'updatedAt'])
+        && data.vaultId is string
+        && isPrimaryVault(data.vaultId)
+        && data.vaultId == vaultId
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 80
+        && data.parentId is string
+        && isValidId(data.parentId)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidFileMeta(data, vaultId) {
+      return data.keys().hasAll(['vaultId', 'name', 'mimeType', 'size', 'folderId', 'starred', 'chunkCount', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['vaultId', 'name', 'mimeType', 'size', 'folderId', 'starred', 'chunkCount', 'createdAt', 'updatedAt'])
+        && data.vaultId is string
+        && isPrimaryVault(data.vaultId)
+        && data.vaultId == vaultId
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 180
+        && data.mimeType is string
+        && data.mimeType.size() >= 1
+        && data.mimeType.size() <= 120
+        && data.size is int
+        && data.size >= 0
+        && data.size <= 5242880
+        && data.folderId is string
+        && isValidId(data.folderId)
+        && data.starred is bool
+        && data.chunkCount is int
+        && data.chunkCount >= 1
+        && data.chunkCount <= 12
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidFileChunk(data, vaultId, fileId) {
+      return data.keys().hasAll(['vaultId', 'fileId', 'index', 'data', 'createdAt'])
+        && data.keys().hasOnly(['vaultId', 'fileId', 'index', 'data', 'createdAt'])
+        && data.vaultId is string
+        && isPrimaryVault(data.vaultId)
+        && data.vaultId == vaultId
+        && data.fileId is string
+        && isValidId(data.fileId)
+        && data.fileId == fileId
+        && data.index is int
+        && data.index >= 0
+        && data.index <= 11
+        && data.data is string
+        && data.data.size() <= 750000
+        && data.createdAt is timestamp;
+    }
+
+    match /vaults/{vaultId} {
+      allow get: if isPrimaryVault(vaultId);
+      allow list: if false;
+      allow create: if isPrimaryVault(vaultId)
+        && isValidVaultConfig(incoming(), vaultId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isPrimaryVault(vaultId)
+        && isValidVaultConfig(incoming(), vaultId)
+        && incoming().vaultId == existing().vaultId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['passcodeHash', 'passcodeLength', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['passcodeHash', 'updatedAt'])
+        );
+      allow delete: if false;
+
+      match /folders/{folderId} {
+        allow get: if isPrimaryVault(vaultId) && isValidId(folderId);
+        allow list: if isPrimaryVault(vaultId) && resource.data.vaultId == vaultId;
+        allow create: if isPrimaryVault(vaultId)
+          && isValidId(folderId)
+          && isValidFolder(incoming(), vaultId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/vaults/$(vaultId));
+        allow update: if isPrimaryVault(vaultId)
+          && isValidId(folderId)
+          && isValidFolder(incoming(), vaultId)
+          && incoming().vaultId == existing().vaultId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            incoming().diff(existing()).affectedKeys().hasOnly(['name', 'updatedAt']) ||
+            incoming().diff(existing()).affectedKeys().hasOnly(['parentId', 'updatedAt'])
+          );
+        allow delete: if isPrimaryVault(vaultId) && isValidId(folderId);
+      }
+
+      match /files/{fileId} {
+        allow get: if isPrimaryVault(vaultId) && isValidId(fileId);
+        allow list: if isPrimaryVault(vaultId) && resource.data.vaultId == vaultId;
+        allow create: if isPrimaryVault(vaultId)
+          && isValidId(fileId)
+          && isValidFileMeta(incoming(), vaultId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/vaults/$(vaultId));
+        allow update: if isPrimaryVault(vaultId)
+          && isValidId(fileId)
+          && isValidFileMeta(incoming(), vaultId)
+          && incoming().vaultId == existing().vaultId
+          && incoming().createdAt == existing().createdAt
+          && incoming().mimeType == existing().mimeType
+          && incoming().size == existing().size
+          && incoming().chunkCount == existing().chunkCount
+          && incoming().updatedAt == request.time
+          && (
+            incoming().diff(existing()).affectedKeys().hasOnly(['name', 'updatedAt']) ||
+            incoming().diff(existing()).affectedKeys().hasOnly(['starred', 'updatedAt']) ||
+            incoming().diff(existing()).affectedKeys().hasOnly(['folderId', 'updatedAt'])
+          );
+        allow delete: if isPrimaryVault(vaultId) && isValidId(fileId);
+
+        match /chunks/{chunkId} {
+          allow get: if isPrimaryVault(vaultId) && isValidId(fileId) && isValidId(chunkId);
+          allow list: if isPrimaryVault(vaultId) && resource.data.vaultId == vaultId && resource.data.fileId == fileId;
+          allow create: if isPrimaryVault(vaultId)
+            && isValidId(fileId)
+            && isValidId(chunkId)
+            && isValidFileChunk(incoming(), vaultId, fileId)
+            && incoming().createdAt == request.time
+            && existsAfter(/databases/$(database)/documents/vaults/$(vaultId)/files/$(fileId));
+          allow update: if false;
+          allow delete: if isPrimaryVault(vaultId) && isValidId(fileId) && isValidId(chunkId);
+        }
+      }
+    }
+  }
+}

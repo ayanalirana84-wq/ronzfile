@@ -1,0 +1,6 @@
+{
+  "name": "RonzFile",
+  "description": "RonzFile — Secure, lightweight online file manager with passcode protection for uploading and accessing files from any device.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
